@@ -30,7 +30,8 @@ Folder names and filenames are metadata — Turkish, German, or any-language cam
 
 - **Videos:** extract 3 frames each (10%/50%/90%) with `scripts/extract_frames.py` — the 10% frame shows the hook, 50% the layout system, 90% the endcard/CTA convention.
 - **Design source files** (.psd/.ai/.aep/.fig): don't skip them — run `strings file.psd | grep -iE "font|typeface" | sort -u` (and similar) to recover *actual font names*, which vision analysis can only approximate. Also record their layer/file naming if informative.
-- **Corpus size:** 30–60 assets is the sweet spot. Under ~15, tell the user the guideline will be provisional and which content types are missing. Over ~80, sample proportionally across content types and dates rather than analyzing everything.
+- **Website pages:** a page screenshot is not a creative. Use website pages for tokens only: the palette, fonts (recovered from CSS), the logo, and body copy with navigation, footer and banners stripped. Never take a canvas, layout, reading order, headline formula or CTA from a website page, and never count pages toward the corpus size.
+- **Corpus size:** 30–60 assets is the sweet spot. Under ~15, tell the user the guideline will be provisional and which content types are missing. Over ~80, sample proportionally across content types and dates rather than analyzing everything. Count real creatives only (ads, social posts, designs). Under ~15 of them the style prompt block is tokens only: colors, typography and the logo rule, no canvas, layout or copy lines; say which uploads or connected accounts would complete it.
 
 ## Phase 2 — Visual analysis
 
