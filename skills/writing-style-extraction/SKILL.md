@@ -26,7 +26,7 @@ Build `work/corpus.jsonl`, one line per text unit, tagged by channel:
 ```
 
 - **Channel is the primary axis.** Social captions, long-form articles, ad copy and page copy follow different sub-systems even at brands with a strong voice; keep them distinguishable from the start or Phase 4 averages them away.
-- Keep text verbatim — no cleanup, no trimming of hashtags or emoji; those are the evidence. Strip only boilerplate that isn't the brand's voice (cookie banners, nav menus, legal footers) and note that you did.
+- Keep text verbatim — no cleanup, no trimming of hashtags or emoji; those are the evidence. Strip only boilerplate that isn't the brand's voice (cookie banners, nav menus, legal footers) and note that you did. Website page copy is body copy only: strip navigation menus, footers, breadcrumbs and cookie banners before the stats, and never read a menu as the brand's structure or CTA pattern.
 - Dates and engagement are optional but valuable: they let Phase 4 say which patterns are current and which perform.
 - **Corpus size:** 40–120 texts with ≥10 per channel is the sweet spot. Under ~8 in a channel, that channel's block is provisional — say so. Over ~150, sample proportionally per channel and date rather than reading everything.
 

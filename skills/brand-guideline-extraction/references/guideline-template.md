@@ -65,4 +65,6 @@ Copy: headline formula [..]; offer framing [.. and when it applies]; CTA [verbat
 Never: [the 3-5 most important don'ts: things a generator can avoid in the image it makes, never preconditions it cannot meet].
 ```
 
+Canvas, Layout, Graphic elements and Copy come from creatives (ads, social posts, designs) or an explicit brand-book rule, never from website pages, which supply colors, fonts, the logo and body copy only. With fewer than ~15 creatives, write a tokens-only block: Colors, Typography and the logo rule, and leave the other lines out.
+
 Every hex in the block is programmatically confirmed; an `(estimate)` is never used for a role a confirmed color already fills (text, background, primary).
