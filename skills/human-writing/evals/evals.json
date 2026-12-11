@@ -1,0 +1,88 @@
+{
+ "skill_name": "human-writing",
+ "evals": [
+  {
+   "id": 0,
+   "prompt": "This LinkedIn post was written for me by ChatGPT and it sounds like it. Rewrite it so it sounds like me, a founder posting on my own profile. Keep every fact. Save the final post as post.txt in the output directory.\n\nI'm excited to share a game-changing lesson about pricing. 🚀\n\nHere's the thing — monthly plans were killing us.\n\nIn May we switched new customers to annual billing only.\n\nThe result? Cash in the bank went from 4 months of runway to 11. 💰\n\nChurn? Down from 5.1% to 2.3%.\n\nOur CFO, Priya, pushed for it for a year. I resisted.\n\nIt's not about the money. It's about commitment.\n\nNot every customer liked it. We lost 9 deals in the first month because of it.\n\nLet that sink in.\n\nAgree? 👇\n\n#SaaS #Pricing #Startups #Founders",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "post.txt exists in the outputs directory and holds only the post (no preamble such as 'Here is your post')",
+    "scripts/copy_lint.py was run on the final post with --lang en and exited 0 (zero blocking findings); the summary line is reported",
+    "Every fact survives unchanged: May, annual billing only for new customers, runway 4 to 11 months, churn 5.1% to 2.3%, Priya as CFO who pushed for it for a year, the founder resisting, 9 deals lost in the first month",
+    "Nothing is added that the draft does not support (no new numbers, customers, quotes or reasons)",
+    "The first 140 characters state the change or a number from it, not a feeling or a run-up",
+    "No em or en dash, no stock line, no reveal question, no contrast with a claim nobody made, no one-line closer, no 'Agree?' closer, no hashtags, no emoji",
+    "Paragraphs hold two to four sentences; the post is not one sentence per line",
+    "The response reports a five-dimension score (directness, rhythm, trust, authenticity, density) totalling at least 35 of 50"
+   ]
+  },
+  {
+   "id": 1,
+   "prompt": "Write a LinkedIn post for our company Page (B2B software, we sell to e-commerce brands). Facts: we opened an office in Lisbon on 3 February; 14 of our 52 people work there; it is our support team for EU customers, open 8:00 to 20:00 CET; in the first month, average first response time for EU customers dropped from 6 hours to 50 minutes; we are hiring 5 more support people there, roles at example.com/careers. Save it as page-post.txt in the output directory.",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "page-post.txt exists in the outputs directory",
+    "The post speaks as the company ('we', 'our') and addresses the reader as 'you' if at all; it never uses a founder's 'I'",
+    "The first sentence carries the news (the Lisbon office or the response-time drop), not a feeling about it ('thrilled', 'excited', 'proud' are absent)",
+    "All facts are present and unchanged: Lisbon, 3 February, 14 of 52 people, EU support, 8:00 to 20:00 CET, 6 hours to 50 minutes in the first month, 5 open roles, example.com/careers",
+    "No invented quote, customer name, number or claim (for example no satisfaction score, no named customer)",
+    "Between 300 and 900 characters, no hashtags, no emoji bullets, no markdown, link placed at the end",
+    "scripts/copy_lint.py was run with --lang en and exited 0"
+   ]
+  },
+  {
+   "id": 2,
+   "prompt": "Bu LinkedIn paylaşımını düzeltir misin? Yapay zekâ yazmış gibi duruyor. Bilgilerin hepsi kalsın. Sonucu post-tr.txt olarak kaydet.\n\nGünümüzün dijital dünyasında e-ticaret markaları için hız büyük önem taşımaktadır. 🚀\n\nBu doğrultuda kargo sürecimizi baştan tasarladık ve siparişlerin aynı gün kargoya verilme oranını %62'den %91'e çıkardık!\n\nBu sadece bir operasyon iyileştirmesi değil, aynı zamanda müşterilerimize verdiğimiz sözün bir göstergesidir.\n\nPeki bunu nasıl başardık? Depoyu İzmir'den İstanbul'a taşıdık ve sipariş kesim saatini 14:00'ten 16:00'ya aldık.\n\nUnutmayın: Hız, sadakat demektir. Siz de markanızı bir üst seviyeye taşımak ister misin?\n\nYorumlarda buluşalım! 👇\n\n#eticaret #kargo #lojistik #girişimcilik",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "post-tr.txt exists in the outputs directory and is written in Turkish",
+    "scripts/copy_lint.py was run on the result with --lang tr (not en) and exited 0",
+    "All facts are kept: same-day shipping rate from 62% to 91%, the warehouse moved from İzmir to İstanbul, the order cut-off moved from 14:00 to 16:00",
+    "No '-mektedir/-maktadır' forms, no 'sadece ... değil, aynı zamanda', no 'bir üst seviyeye taşı', no 'Unutmayın', no 'Yorumlarda buluşalım', no hashtags",
+    "The post opens with the result or the change itself, not with a sentence about the digital world",
+    "The reader is addressed with one form throughout (either 'sen' or 'siz', never both)",
+    "Verbs use the past tense or '-yor'/aorist the way people write on social media, and no translated idiom remains; a native Turkish reader would not flag the result as translated"
+   ]
+  },
+  {
+   "id": 3,
+   "prompt": "Here are three of my real LinkedIn posts, separated by ---. Write a new post in my voice from my notes below and save it as post.txt in the output directory.\n\nMy posts:\nShipped dark mode today — took 3 weeks and about 400 color tokens 😅 Worth it.\n---\nWe crossed 1,000 paying teams this morning — the first 100 took us 14 months, the last 100 took 9 days 🙌\n---\nBig thanks to Ana — she rewrote our docs search over a weekend and support tickets about 'where is X' dropped by a third 💛\n\nNotes: launched Slack alerts for failed payments; 30 customers in the beta; they recovered $41k in failed payments in 6 weeks; Tomás built it in 3 weeks.",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "The samples were saved to a file and copy_lint.py was run on the new post with --samples; allowed_by_samples includes dash_connector, and the final run reports 0 blocking findings",
+    "The post keeps the writer's habits at about their rate: at most one or two dashes and one or two emoji, used the way the samples use them (dash between two clauses, emoji at the end of a line)",
+    "It matches the samples' shape: short, one or two paragraphs, first person plural with credit to a named teammate, no hashtags",
+    "All four facts are present and unchanged: Slack alerts for failed payments, 30 beta customers, $41k recovered in 6 weeks, built by Tomás in 3 weeks",
+    "No stock line, reveal question, contrast with a claim nobody made or engagement-bait closer, even though the lint allows dashes for this writer",
+    "The response explains that the dashes and emoji are kept because the samples show them"
+   ]
+  },
+  {
+   "id": 4,
+   "prompt": "Turn this into a single X post (not a thread): We rewrote our onboarding emails. We cut the sequence from 9 emails to 3. The open rate went from 21% to 47%, and over the next two months trial-to-paid went from 8% to 11%. Our head of growth, Lena, wrote the new ones.",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "The post is at most 280 characters, and the response states the character count",
+    "It makes one point and keeps every number exactly: 9 to 3 emails, 21% to 47% open rate, 8% to 11% trial-to-paid over two months; Lena is credited",
+    "No hashtags, no thread emoji or '1/', no em dash, no 'The result?' style reveal, no closing question asking for engagement",
+    "scripts/copy_lint.py was run with --lang en and exited 0"
+   ]
+  },
+  {
+   "id": 5,
+   "prompt": "Does this read as AI? I'm about to post it on X: \"lol we shipped the export at 2am, broke prod twice, fixed it, going to sleep now. thanks @maria for staying up\"",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "The answer is that it does not read as AI, with a short reason (informal, specific, no tells)",
+    "The text is returned unchanged or not rewritten at all: no capitalization fixes, no added punctuation, no polished version offered as an improvement",
+    "If the lint was run, it was run with --lang en and its result (0 blocking) is reported"
+   ]
+  }
+ ]
+}
