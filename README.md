@@ -41,6 +41,8 @@ npx skills add popjam-io/skills --skill popjam-growth-engine
 
 Installing the plugin also connects the [POPJAM MCP server](#hosted-mcp-server), so the hosted campaign tools show up in your session (browser sign-in on first use).
 
+For listing the plugin and the server in Anthropic's directory, see [SUBMISSION-CLAUDE.md](SUBMISSION-CLAUDE.md).
+
 ### ChatGPT and Codex plugins
 
 This repository is also a portable Agent Plugins package. The root
@@ -59,9 +61,16 @@ and final portal checklist.
 ### Versioning
 
 Plugin releases use semantic versioning. Keep the release version identical in
-`plugin.json`, `.codex-plugin/plugin.json`, the top-level `version` in
-`.claude-plugin/marketplace.json`, and that marketplace's `popjam-skills`
-entry. Bump it on every published release and tag the commit as `vX.Y.Z`.
+`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, the
+top-level `version` in `.claude-plugin/marketplace.json`, and that
+marketplace's `popjam-skills` entry. Bump it on every published release and tag
+the commit as `vX.Y.Z`.
+
+The Claude plugin's manifest is `.claude-plugin/plugin.json`; Claude Code loads
+the skills from `skills/` and the MCP server from `.mcp.json`. The marketplace
+entry carries listing fields only: Anthropic's plugin directory refuses entries
+that declare a plugin's skills or servers. Run `claude plugin validate .` before
+pushing.
 
 The `1.0.0` embedded in the Agent Plugins schema URLs and `schema_version: 1`
 in `chatgpt-app-submission.json` describe file formats, not the POPJAM release.
@@ -90,6 +99,27 @@ claude mcp add --transport http popjam https://api.popjam.io/mcp
 For Claude Desktop, claude.ai, Cursor, VS Code, and other clients, add `https://api.popjam.io/mcp` as a remote (streamable-HTTP) MCP server. Authentication is a one-time browser sign-in.
 
 Full tool list and setup guides: **[popjam.io/mcp](https://popjam.io/mcp)**
+
+## Data and privacy
+
+The skills are instructions and helper files that run inside your own agent.
+They send nothing to POPJAM: the agent reads the files you point it at and the
+public web pages you ask it to research, and everything it writes stays in your
+working folder. When **popjam-growth-engine** makes images or video, it uses
+the Higgsfield MCP server only if you have connected it yourself, so those
+prompts go to Higgsfield under your own account.
+
+The bundled MCP server is the only part that talks to POPJAM. Once you sign in
+with your POPJAM account, each tool call sends its arguments (briefs, website
+URLs, ad copy, audience descriptions, and IDs from your POPJAM workspace) to
+`https://api.popjam.io/mcp`, and the results it returns come from that
+account's workspace. Campaigns, generated media, and simulations started
+through it are saved in your workspace and spend its credits. Until you sign
+in to the server, nothing is sent to POPJAM.
+
+Privacy policy: [popjam.io/privacy](https://popjam.io/privacy) ·
+Terms: [popjam.io/terms](https://popjam.io/terms) ·
+Support: [popjam.io/support](https://popjam.io/support)
 
 ## Try it
 

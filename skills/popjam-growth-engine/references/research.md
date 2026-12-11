@@ -43,7 +43,7 @@ them differently:
 
 ### CSS branding beats LLM guessing
 
-Fetch the raw HTML too (`curl -sL <url>` into the scratchpad works) and look at what the page
+Fetch the raw HTML too (save the page source to the scratchpad with a plain HTTP GET) and look at what the page
 really uses: `<link rel="icon">`/header `<img>` logos, CSS custom properties and inline
 styles for brand colors, `font-family` declarations, `color-scheme`/dark-mode hints. Apply
 POPJAM's merge rules — observed styling wins over anything you inferred from reading copy:

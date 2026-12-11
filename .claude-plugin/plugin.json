@@ -1,0 +1,31 @@
+{
+  "name": "popjam-skills",
+  "displayName": "POPJAM",
+  "version": "1.4.2",
+  "description": "Marketing, ads & creative skills: generate ad creatives, segment target audiences, simulate reactions with synthetic personas, build landing pages that convert, reverse-engineer brand guidelines and voice, validate ad-platform safe zones, create art-directed Remotion animations, and avoid Remotion render pitfalls. Bundles POPJAM's hosted MCP server.",
+  "author": {
+    "name": "POPJAM",
+    "email": "info@popjam.io",
+    "url": "https://popjam.io"
+  },
+  "homepage": "https://github.com/popjam-io/skills",
+  "repository": "https://github.com/popjam-io/skills",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "ads",
+    "creatives",
+    "landing-pages",
+    "branding",
+    "personas",
+    "safe-zones",
+    "remotion",
+    "brand-voice",
+    "copywriting"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/popjam-io/skills#readme",
+  "supportUrl": "https://popjam.io/support",
+  "privacyPolicyUrl": "https://popjam.io/privacy",
+  "termsOfServiceUrl": "https://popjam.io/terms"
+}

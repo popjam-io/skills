@@ -1,6 +1,6 @@
 {
   "name": "popjam",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "owner": {
     "name": "POPJAM",
     "email": "doruk@popjam.io"
@@ -11,10 +11,9 @@
   "plugins": [
     {
       "name": "popjam-skills",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "description": "Marketing, ads & creative skills: generate ad creatives, segment target audiences, simulate reactions with synthetic personas, build landing pages that convert, reverse-engineer brand guidelines and voice, validate ad-platform safe zones, create art-directed Remotion animations, and avoid Remotion render pitfalls.",
       "source": "./",
-      "strict": false,
       "license": "MIT",
       "author": {
         "name": "POPJAM",
@@ -32,22 +31,7 @@
         "brand-voice",
         "copywriting"
       ],
-      "category": "marketing",
-      "skills": [
-        "./skills/popjam-growth-engine",
-        "./skills/award-landing-page",
-        "./skills/brand-guideline-extraction",
-        "./skills/writing-style-extraction",
-        "./skills/ad-platform-safe-zones",
-        "./skills/remotion-render-pitfalls",
-        "./skills/art-motion"
-      ],
-      "mcpServers": {
-        "popjam": {
-          "type": "http",
-          "url": "https://api.popjam.io/mcp"
-        }
-      }
+      "category": "marketing"
     }
   ]
 }
