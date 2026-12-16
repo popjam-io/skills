@@ -1,20 +1,43 @@
-# Creative & media generation via Higgsfield MCP
+# Creative & media generation
 
 Read this when a concept with a visual format (IMAGE, VIDEO, SHORT) needs real media —
 after strategy is approved, before simulation. ANIMATION-format concepts go through
 [remotion-animations.md](remotion-animations.md) instead. Simulation of a visual concept is
 refused until its media exists (see [simulation.md](simulation.md)), so this phase gates the loop.
 
-## Discovering the tools
+## Which tools to use
 
-Higgsfield's MCP tool names carry a session hash prefix (`mcp__<hash>__generate_image`), so
-discover them with ToolSearch (keyword: `higgsfield`, or `generate_image`, `models_explore`)
-— never hardcode names. If nothing matches, the server isn't connected: stop and tell the
-user to add it (`claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`,
-or via claude.ai connector settings). **Never fake this phase** — a described-but-not-generated
+Use what this session already has. Look for the tools by name first (some apps load them only when
+you search for them):
+
+1. **POPJAM's own tools**, which come with this plugin: `save_ad_concept`, `generate_image`,
+   `generate_video`, `generate_animation`, `generate_carousel`, `wait_for_task`. They need the user's
+   POPJAM sign-in. See the next section.
+2. **Higgsfield**, only if the user has already connected it themselves. See "With Higgsfield".
+3. **An image or video tool that is built into the app**, if there is one.
+
+If the user names a tool, use that one. If there is none, say so, deliver strategy and simulation on
+text concepts, and stop before this phase. **Never fake this phase** — a described-but-not-generated
 image poisons every simulation downstream.
 
-The surface you'll actually use:
+## With the POPJAM tools
+
+1. Call `save_ad_concept` with the concept as `ad`: `headline`, `body`, `call_to_action`, `platform`,
+   `format`, and the concept's `media_description`. It saves the ad in the user's POPJAM workspace and
+   starts its media, which uses credits from their account.
+2. Follow the run with `wait_for_task(media.task_id)`. An image takes 1 to 2 minutes, video and
+   animation longer. The finished file is at `result_data.media_url`.
+3. Don't call a `generate_*` tool for the same ad as well. Those are for making the media again, or for
+   an ad saved with `generate_media=false`.
+4. If the result has `media_not_started`, tell the user why in one sentence and carry on with text concepts.
+
+Put the product's exact name and physical details, the brand's colors and the aspect ratio in
+`media_description`: these tools take no reference files, they use the brand set up in POPJAM.
+
+## With Higgsfield
+
+Higgsfield's tool names can carry a prefix (`mcp__<hash>__generate_image`), so find them by searching
+for `higgsfield` or `models_explore` and never hardcode names. The tools you'll actually use:
 
 | Tool | Use |
 |---|---|
@@ -37,9 +60,8 @@ If a tool result includes a `recovery_tool`, call it immediately — don't expla
 
 ## Cost discipline
 
-Generation spends the user's real credits, and POPJAM's own pipeline spends credits *before*
-generating (refunds on failure) — treat every call as paid. Preflight batches with
-`get_cost:true`, state the plan once per phase ("6 images across 3 concepts, ~N credits"),
+Generation spends the user's real credits, so treat every call as paid (POPJAM gives the credits
+back when a run fails). On Higgsfield, check a batch first with `get_cost:true`. State the plan once per phase ("6 images across 3 concepts, ~N credits"),
 then proceed. Default to images for exploration rounds; reserve video for concepts that
 survived at least one simulation round. One hero asset per concept per placement — persona
 count never multiplies media.
@@ -61,7 +83,7 @@ English even when ad copy is localized. Expand it into the generation prompt wit
 6. **Text policy** — models still mangle typography: ≤3 words of on-image text, or generate
    a clean plate and overlay copy in Remotion/HTML.
 
-**References first.** Import the product image and logo from research
+**References first (Higgsfield).** Import the product image and logo from research
 (`media_import_url` on each URL, cache the returned media_ids in the concept's media block)
 and pass them in `medias` with roles from `models_explore`. A reference-grounded generation
 is the difference between "a cold brew can" and *your* cold brew can. For iteration rounds,

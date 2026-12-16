@@ -3,7 +3,7 @@
 Read this when you have audiences and personas on disk and it's time to decide *what the ads
 say*. This phase has two steps: first build an **angle/hook map** per audience
 (`strategy/<aud-slug>-angles.json`), then generate **concepts** — AdDraft-shaped JSON files in
-`concepts/` that the media phase ([higgsfield-media.md](higgsfield-media.md)) and simulation
+`concepts/` that the media phase ([media.md](media.md)) and simulation
 phase ([simulation.md](simulation.md)) consume. The variant-mode and learning-mode prompt text
 also lives here; *when* to invoke them is covered in [iteration.md](iteration.md).
 
@@ -130,14 +130,14 @@ based on the target audience, platform, campaign brief, and product. Choose from
 IMAGE, or ANIMATION." Default the first round to `IMAGE` — POPJAM forces
 `AdSpec(format=IMAGE)` in whole-campaign runs "so every creative has a media_url for
 vision-based simulation" — and reserve VIDEO/SHORT for concepts that survive a simulation
-round (see cost discipline in [higgsfield-media.md](higgsfield-media.md)).
+round (see cost discipline in [media.md](media.md)).
 
 Per-format `media_description` guidance, adapted from POPJAM's adgen agent:
 
 - **TEXT** — "DON'T fill `media_description` field since this ad is text only."
 - **IMAGE** — "Make sure `media_description` field describes an image in detail like a
   creative director." (Composition, palette, lighting, negative space for copy — the full
-  prompt-writing discipline is in [higgsfield-media.md](higgsfield-media.md).)
+  prompt-writing discipline is in [media.md](media.md).)
 - **VIDEO** — "Make sure `media_description` field describes a video ad. Keep the script
   SHORT — at natural speaking pace (~2.5 words/sec), an 8s video fits ~18 words of dialogue,
   a 12s video fits ~28 words. Write only a hook, one key benefit, and a CTA. Do NOT write a

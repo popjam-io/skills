@@ -1,6 +1,6 @@
 {
   "name": "popjam",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "owner": {
     "name": "POPJAM",
     "email": "doruk@popjam.io"
@@ -11,8 +11,8 @@
   "plugins": [
     {
       "name": "popjam-skills",
-      "version": "1.4.2",
-      "description": "Marketing, ads & creative skills: generate ad creatives, segment target audiences, simulate reactions with synthetic personas, build landing pages that convert, reverse-engineer brand guidelines and voice, validate ad-platform safe zones, create art-directed Remotion animations, and avoid Remotion render pitfalls.",
+      "version": "1.5.0",
+      "description": "Marketing, ads & creative skills: generate ad creatives, segment target audiences, simulate reactions with synthetic personas, build landing pages that convert, reverse-engineer brand guidelines and voice, validate ad-platform safe zones, create art-directed Remotion animations, avoid Remotion render pitfalls, and write copy that doesn't read as AI-written.",
       "source": "./",
       "license": "MIT",
       "author": {

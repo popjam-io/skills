@@ -4,7 +4,7 @@ Read this when a concept's `format` is `ANIMATION` — a motion-graphics ad buil
 code and rendered locally with `npx remotion render`, instead of a model-generated video. This is
 POPJAM's animategen path adapted to Claude Code: you write the composition, you run the render,
 and the output MP4 lands in the campaign dir. Image/video generation lives in
-[higgsfield-media.md](higgsfield-media.md); the concept JSON shape lives in
+[media.md](media.md); the concept JSON shape lives in
 [data-models.md](data-models.md).
 
 ## Why animation instead of generated video

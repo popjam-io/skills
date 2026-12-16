@@ -4,7 +4,7 @@ Use this for the "which segment do we scale?" question — running the strategy 
 3-5 audience segments in parallel to find the highest-leverage one. It parallelizes the
 *cheap, text-only* stages (personas → angles → concepts → text-level simulation). Media
 generation and vision-based simulation stay in the main conversation afterwards, where you
-control Higgsfield spend and only pay for the segments that survived round 1.
+control media spend and only pay for the segments that survived round 1.
 
 Precondition: research phase done (brand.json, products.json, research.md, brief.md exist)
 and audience JSONs written (one per segment). Personas may or may not exist yet.
@@ -72,7 +72,7 @@ return { segments: results.filter(Boolean) }
 2. Apply the tournament rules: kill segments whose best concept lands `<40`; shortlist the
    top 1-2 segments; log the decision in `log.md`.
 3. Only now spend media credits: upgrade the shortlist's winning concepts to IMAGE via
-   [higgsfield-media.md](../references/higgsfield-media.md), re-simulate vision-based, and
+   [media.md](../references/media.md), re-simulate vision-based, and
    run the variant loop on the results.
 
 Adaptation points: swap platform per segment when testing placement fit; raise `nConcepts`

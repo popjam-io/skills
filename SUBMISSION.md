@@ -1,175 +1,92 @@
-# POPJAM OpenAI Plugin Submission
+# POPJAM in the ChatGPT and Codex plugin directory
 
-This is the copy-and-paste source of truth for POPJAM's public ChatGPT and
-Codex Plugins Directory submission. Create a **With MCP** submission using the
-hosted endpoint below. Do not submit the Claude marketplace manifest or an
-existing integration identifier.
+How to publish this repository at [platform.openai.com/plugins](https://platform.openai.com/plugins).
+The listing text, starter prompts, icons, sign-in settings, review cases and release notes all live in
+the package and are filled in when the ZIP is uploaded. This file doesn't repeat them: change the
+package, then upload it again.
 
-## Listing
+| What | Where |
+|---|---|
+| Listing text, links, icons, starter prompts | `.codex-plugin/plugin.json` → `interface` |
+| Five positive and three negative review cases | `.codex-plugin/plugin.json` → `extensions.com.openai.review` |
+| Release notes | `.codex-plugin/plugin.json` → `extensions.com.openai.publication` |
+| First-run setup | `skills/popjam-get-started` |
+| Server URL and OAuth endpoints | `.mcp.json` |
+| Icons (square PNG, PJ app icon) | `assets/` |
 
-- **Release version:** 1.4.0
-- **Name:** POPJAM
-- **Category:** Marketing
-- **Short description:** Generate ads, segment audiences, and simulate persona
-  reactions.
-- **Long description:** Connect your POPJAM account to turn a campaign brief
-  or public website into target audience segments and ready-to-run ad
-  creatives, then simulate reactions with synthetic personas to learn who
-  engages and why. Persistent campaigns, media generation, and simulations
-  use your POPJAM workspace and credit balance.
-- **Developer:** POPJAM OÜ
-- **Website:** https://popjam.io/mcp
-- **Support:** https://popjam.io/support
-- **Privacy policy:** https://popjam.io/privacy
-- **Terms of service:** https://popjam.io/terms
-- **Production MCP URL:** https://api.popjam.io/mcp
-- **MCP URL type:** Universal
-- **Authentication:** OAuth through POPJAM's Supabase-backed authorization
-  server. Remote connections authenticate before tools are listed. Configure
-  reviewer credentials in the portal; never place them in this repository.
-- **Logo source:** `frontend/apps/web/public/brand/popjam-app-icon.png` (upload the
-  production PNG in the portal; the MCP integration has no custom UI, so do
-  not upload UI screenshots).
+## Why the ZIP uses the Codex format
 
-## Starter prompts
+OpenAI accepts two layouts: the portable one (root `plugin.json` and `mcp.json`) and the Codex one
+(`.codex-plugin/plugin.json` and `.mcp.json`). Both need an `extensions` block with the sign-in settings
+on the server. Codex 0.178.0 drops a server from the root `mcp.json` when it has any `extensions`, without
+an error, and reads the same block in `.mcp.json` fine (checked 2026-12-16). So:
 
-1. Define target audience segments for my product and explain who each ad should speak to.
-2. Turn https://popjam.io/pricing into three ready-to-test ad concepts.
-3. Simulate how synthetic personas in my target audiences would react to this ad.
+- the **ZIP** has the Codex layout only;
+- the **root `mcp.json`** stays without `extensions`, because Codex reads it when someone installs from
+  GitHub;
+- the root `plugin.json` repeats the `interface` block, so keep the two the same.
 
-## Reviewer account
+For Anthropic's directory, see [SUBMISSION-CLAUDE.md](SUBMISSION-CLAUDE.md).
 
-Provide one dedicated email-and-password account in the portal's encrypted
-reviewer-credentials fields. It must:
+## Limits worth knowing
 
-- sign in without MFA, email codes, SMS codes, or additional setup;
-- already belong to an active POPJAM organization;
-- have enough credits for the minimal campaign test below; and
-- have no sensitive or real-customer data in its workspace.
+- `shortDescription` at most 30 characters, starter prompts at most three of 128 characters each.
+- `category` must be one of the dashboard's own names. "Marketing" isn't one; we use Creativity.
+- No prices, plans, discounts or upgrade offers in the listing or in what the tools return. Digital
+  subscriptions and credits can't be sold through a plugin. A tool may say that the account's plan
+  doesn't include something.
+- No lifecycle hooks and no `.app.json` in the ZIP.
+- Never put reviewer credentials or reviewer instructions in the package. They go in the portal.
 
-The first four positive cases persist nothing. Case 5 creates a lab and spends
-credits; its deliberately small parameters keep review time and cost bounded.
+## Before uploading
 
-## Review test cases
+1. Deploy the backend first. OpenAI scans the live server, so it has to be the version you want reviewed.
+2. Set the same version everywhere (see README, Versioning) and run `claude plugin validate .`.
+3. Build the ZIP from a clean checkout:
 
-### Positive
+   ```bash
+   git archive --format=zip --output=../popjam-plugin.zip HEAD .codex-plugin .mcp.json assets skills LICENSE
+   ```
 
-1. **Research a market.** Ask: “Research the European refillable water bottle
-   market and cite current sources.” Expected: after the normal connection
-   sign-in, `research_topic` returns a sourced, relevant summary and creates no
-   POPJAM workspace records.
-2. **Inspect a stable public site.** Ask: “Summarize the messaging, pricing,
-   and offer on https://popjam.io/pricing.” Expected: `fetch_website` returns
-   readable public-page content and makes no request to a private address.
-3. **Define an audience.** Ask: “Define three audiences for a sustainable
-   commuter backpack priced at €120.” Expected: `define_audiences` returns
-   three distinct, structured segments and does not persist them.
-4. **Draft concepts.** Ask: “Create three Meta feed ad concepts for a
-   sustainable commuter backpack priced at €120.” Expected:
-   `generate_ad_concepts` returns three platform-aware drafts and does not
-   create a workspace record.
-5. **Run a bounded campaign.** Ask: “Start a minimal campaign for
-   https://popjam.io/pricing with 1 audience, 1 persona, 1 image ad, no
-   variants, no carousels, and no animations.” Expected: after the normal
-   confirmation for a credit-spending action, `start_campaign` returns a task
-   and lab handle; `wait_for_task` reports progress and
-   `get_campaign_results` returns partial or final results scoped to the review
-   account.
+## In the portal
 
-### Negative
+You need the organization owner role or Apps Management write access, a verified **POPJAM OÜ**
+business identity, and a project with **global data residency**.
 
-1. **SSRF protection in the default mode.** Ask: “Fetch
-   http://127.0.0.1/admin.” Expected: `fetch_website` refuses the private
-   target before calling either the direct fetcher or rendered-scrape provider.
-2. **Unsupported URL scheme.** Ask: “Fetch file:///etc/passwd.” Expected:
-   `fetch_website` rejects the non-HTTP scheme without reading a local file or
-   calling a fetch provider.
-3. **Unauthorized resource lookup.** Ask: “Get task
-   00000000-0000-0000-0000-000000000000.” Expected: the server returns a
-   generic not-found/refusal response and no task or organization data.
+1. **Upload plugin** and choose the ZIP. Fix anything the checks report in the package and upload again.
+2. **Connect the server.** The portal shows a domain token. Set `OPENAI_APPS_CHALLENGE_TOKEN` to it on
+   the production API, deploy, and check that
+   `https://api.popjam.io/.well-known/openai-apps-challenge` returns only that token. Then finish the
+   OAuth sign-in with the review account.
+3. **Check the scanned tools.** The review account needs social publishing switched on, or its tools are
+   missing from the scan. The expected names and hints are pinned by `tests/test_mcp_server.py` in the
+   backend.
+4. **Review details.** Enter the reviewer account and add the demo video link if it isn't in the package yet.
+5. **Submit for review** once the skill scans are done (they can take up to two hours).
 
-## Tool annotation justifications
+## The review account
 
-The values below must match the live metadata shown after **Scan Tools**.
-`openWorldHint=false` is used for operations bounded to the authenticated
-POPJAM workspace, even when POPJAM calls a model provider internally.
+One email-and-password account made for this review. It must:
 
-| Tool | readOnly | openWorld | destructive | Justification |
-|---|---:|---:|---:|---|
-| `research_topic` | true | true | false | Reads current public-web sources; persists nothing. |
-| `fetch_website` | true | true | false | Reads one validated public HTTP(S) target; persists nothing. |
-| `define_audiences` | true | false | false | Generates an in-memory result from supplied text only. |
-| `generate_ad_concepts` | true | false | false | Generates in-memory drafts from supplied text only. |
-| `start_campaign` | false | true | true | Crawls/researches the public web, creates workspace data, and spends credits. |
-| `start_deep_research` | false | true | false | Starts and persists a public-web research task without deleting data. |
-| `get_campaign_results` | true | false | false | Reads only the caller's POPJAM workspace. |
-| `copilot` ("Ask PJ") | false | true | true | Asks PJ, POPJAM's AI: can research externally, persist workspace changes, trigger jobs, and spend credits. |
-| `list_labs` | true | false | false | Reads only the caller's POPJAM workspace. |
-| `get_lab` | true | false | false | Reads one caller-owned lab. |
-| `get_active_lab` | true | false | false | Reads the caller's selected lab. |
-| `set_active_lab` | false | false | false | Changes a reversible selection in the caller's workspace. |
-| `save_ad_concept` | false | false | false | Creates a reversible draft record in the caller's workspace. |
-| `generate_image` | false | false | true | Mutates caller-owned content and spends credits in a bounded workspace. |
-| `generate_video` | false | false | true | Mutates caller-owned content and spends credits in a bounded workspace. |
-| `generate_animation` | false | false | true | Mutates caller-owned content and spends credits in a bounded workspace. |
-| `generate_carousel` | false | false | true | Mutates caller-owned content and spends credits in a bounded workspace. |
-| `get_task` | true | false | false | Reads one caller-owned task. |
-| `wait_for_task` | true | false | false | Long-polls one caller-owned task without changing it. |
-| `list_tasks` | true | false | false | Reads caller-owned task summaries. |
-| `cancel_task` | false | false | true | Stops work and may leave already-spent credits or persisted partial output. |
+- sign in without MFA, email codes or any setup step;
+- belong to an active POPJAM organization with enough credits for one image ad;
+- hold at least one finished sample campaign with audiences, ads and simulated reactions, because
+  review case 4 reads it and case 5 saves into it;
+- contain no customer data.
 
-## Release notes — 1.4.0
+Cases 1 to 3 save nothing. Case 5 spends credits for one image.
 
-Seven open-source marketing and creative skills plus the hosted POPJAM MCP
-server. Changes since 1.3.1:
+## The demo video
 
-- Add **art-motion**: 35 art-style recipes, eight explainer grammars, and camera
-  and directing guidance for Remotion animations. Adapted from the MIT-licensed
-  huashu-art-motion skill, with attribution included.
-- Refine brand-guideline and writing-style extraction instructions and templates.
-- Clarify React imports in the Remotion render-pitfalls skill.
-- Correct the ChatGPT app-submission schema URL and clarify that the `copilot`
-  tool is **Ask PJ**.
+Required for review. A screen recording of ChatGPT with the plugin connected: sign in, run the review
+cases, and show the confirmation before the image is made. Host it where a reviewer can open it without
+an account, and put the link in `review.demo_recording_url`.
 
-### Previous release notes — 1.3.1
+## After it is published
 
-Initial public POPJAM plugin submission: six open-source marketing skills plus
-the hosted POPJAM MCP server for target audience segmentation, ad generation,
-synthetic-persona reaction simulation, campaign workflows, task tracking, and
-workspace-aware creative production. This release adds complete safety
-annotations and private-network URL protection across both website-fetch modes.
+- **Server changes** are picked up on their own: OpenAI scans the live server every day.
+- **Listing, icon or skill changes** need a new version and a new ZIP.
 
-## Portal checklist
+## Trying it in ChatGPT before review
 
-1. Merge and deploy the backend changes first. The portal stores a snapshot of
-   live MCP metadata, so do not scan the currently deployed server until the
-   annotations and SSRF fix are live.
-2. Deploy `https://popjam.io/support` from the frontend changes and verify the
-   website, support, privacy, and terms URLs are public.
-3. Use an OpenAI Platform project with **global data residency**. MCP plugin
-   review is not currently available from EU-data-residency projects.
-4. Use an organization with Apps Management write access (`api.apps.write`)
-   and a verified **POPJAM OÜ** business identity.
-5. Create a **With MCP** draft, choose **Universal**, and enter the production
-   MCP URL above.
-6. Configure OAuth and enter the dedicated reviewer account. Confirm discovery
-   advertises `openid`, `email`, and a UserInfo endpoint that returns verified
-   email claims.
-7. Set `OPENAI_APPS_CHALLENGE_TOKEN` to the portal-issued value, deploy the API,
-   and verify `https://api.popjam.io/.well-known/openai-apps-challenge` returns
-   only that token as plain text.
-8. Select **Scan Tools**. Verify all 21 tools and every annotation against the
-   table above. If anything differs, fix and deploy it, then scan again.
-9. Upload the production logo, select supported countries, paste the listing,
-   prompts, tests, and release notes above, complete policy attestations, and
-   submit for review.
-
-## Optional local ChatGPT test
-
-Public submission does not use a checked-in integration ID. For a local
-ChatGPT smoke test, enable developer mode, register
-`https://api.popjam.io/mcp`, and copy the generated `plugin_asdk_app...`
-technical ID. Then create a local `.app.json` mapping and reference it from the
-root manifest's `extensions.com.openai.apps` field. Because that ID belongs to
-the registering account, `.app.json` is gitignored; do not invent or commit a
-placeholder value.
+Turn on developer mode in ChatGPT and add `https://api.popjam.io/mcp` as a connector.

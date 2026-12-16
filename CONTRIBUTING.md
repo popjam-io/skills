@@ -14,7 +14,8 @@ Thanks for helping improve POPJAM's agent skills!
   npx skills-ref validate skills/<skill-name>
   ```
 
-- If you add a new skill, register it in two places: the `skills` array in `.claude-plugin/marketplace.json`, and the table in `README.md`.
+- If you add a new skill, add it to the table in `README.md`. The plugins pick up everything in `skills/` on their own; don't list skills in `.claude-plugin/marketplace.json`, because Anthropic's directory refuses entries that do.
+- Run `claude plugin validate .` before you push.
 
 ## What makes a good PR
 

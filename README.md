@@ -11,6 +11,7 @@ These are distilled versions of the pipelines we run in production at POPJAM: ad
 | Skill | What it does |
 |---|---|
 | [**popjam-growth-engine**](skills/popjam-growth-engine) | Turn one website URL into tested ad creatives: brand research → audience segments → synthetic persona panel → ad angles → real creatives (image/video/animation) → deterministic engagement simulation → iteration. Ends with a leaderboard of who converts and why. |
+| [**popjam-get-started**](skills/popjam-get-started) | First steps after installing the plugin: checks which POPJAM account is connected, finds earlier campaigns, and helps pick a first task. |
 | [**award-landing-page**](skills/award-landing-page) | Design and build pages that sell (landing, pricing, waitlist, launch pages). Full deliverable: funnel research, art direction, conversion copywriting, distinctive design & motion, technical SEO, CTA wiring. |
 | [**brand-guideline-extraction**](skills/brand-guideline-extraction) | Reverse-engineer a complete brand style guide from a folder of design assets (posts, ads, banners, decks, videos), including a reusable "style prompt block" for on-brand AI image generation. |
 | [**writing-style-extraction**](skills/writing-style-extraction) | Reverse-engineer a brand's verbal identity (voice, hooks, structure, CTAs, offer framing, emoji/hashtag policy, formality, language mix) from its existing captions, articles, ad copy and page copy, with a bundled stats script for the numbers and a per-channel "voice prompt block" for on-brand AI copywriting. |
@@ -44,20 +45,25 @@ Installing the plugin also connects the [POPJAM MCP server](#hosted-mcp-server),
 
 For listing the plugin and the server in Anthropic's directory, see [SUBMISSION-CLAUDE.md](SUBMISSION-CLAUDE.md).
 
-### ChatGPT and Codex plugins
+### Codex
 
-This repository is also a portable Agent Plugins package. The root
-`plugin.json` and `mcp.json` bundle these skills with the hosted POPJAM MCP
-server; `.codex-plugin/plugin.json` and `.mcp.json` remain as compatibility
-fallbacks.
+```bash
+codex plugin marketplace add popjam-io/skills
+codex plugin add popjam-skills@popjam
+```
 
-Codex and other portable-plugin hosts can load the package directly. Local
-ChatGPT testing additionally requires registering the MCP endpoint in ChatGPT
-developer mode and mapping the account-specific `plugin_asdk_app...` technical
-ID in `.app.json`; that identifier is intentionally not committed. Public
-directory availability follows OpenAI's review and publication flow. See
-[SUBMISSION.md](SUBMISSION.md) for the submission-ready listing, review cases,
-and final portal checklist.
+This installs the skills and connects the [POPJAM MCP server](#hosted-mcp-server). Run `codex mcp login popjam` if
+Codex doesn't open the sign-in on its own.
+
+### ChatGPT
+
+The plugin is being submitted to OpenAI's plugin directory. Until it's listed, turn on developer mode in ChatGPT and
+add `https://api.popjam.io/mcp` as a connector to use the hosted tools.
+
+The repository is a portable [Agent Plugins](https://agent-plugins.org) package: `plugin.json`, `mcp.json`, `skills/`
+and `assets/` at the root, with `.codex-plugin/plugin.json` and `.mcp.json` for tools that read
+those instead and for the directory upload.
+[SUBMISSION.md](SUBMISSION.md) covers publishing it.
 
 ### Versioning
 
@@ -73,8 +79,8 @@ entry carries listing fields only: Anthropic's plugin directory refuses entries
 that declare a plugin's skills or servers. Run `claude plugin validate .` before
 pushing.
 
-The `1.0.0` embedded in the Agent Plugins schema URLs and `schema_version: 1`
-in `chatgpt-app-submission.json` describe file formats, not the POPJAM release.
+The `1.0.0` in the Agent Plugins schema URLs describes the file format, not the
+POPJAM release.
 Neither `mcp.json` nor `.mcp.json` has a plugin-version field.
 
 ### Manual (any agent)
@@ -107,8 +113,8 @@ The skills are instructions and helper files that run inside your own agent.
 They send nothing to POPJAM: the agent reads the files you point it at and the
 public web pages you ask it to research, and everything it writes stays in your
 working folder. When **popjam-growth-engine** makes images or video, it uses
-the Higgsfield MCP server only if you have connected it yourself, so those
-prompts go to Higgsfield under your own account.
+the POPJAM server below if you're signed in. It uses Higgsfield only if you have
+connected it yourself, and those prompts go to Higgsfield under your own account.
 
 The bundled MCP server is the only part that talks to POPJAM. Once you sign in
 with your POPJAM account, each tool call sends its arguments (briefs, website
@@ -126,6 +132,7 @@ Support: [popjam.io/support](https://popjam.io/support)
 
 Once installed, just describe the outcome and the skills trigger themselves:
 
+- *"How do I start with POPJAM?"* → **popjam-get-started** checks your account and helps you pick a first task
 - *"Make ads for https://yourbrand.com"* → **popjam-growth-engine** runs the full pipeline
 - *"Who is my target audience?"* → audience segments + persona panel with evidence
 - *"Test this ad concept against our audience"* → persona simulation + scored leaderboard
@@ -136,7 +143,7 @@ Once installed, just describe the outcome and the skills trigger themselves:
 - *"Make this product animation look like a moving Van Gogh painting"* → **art-motion**
 - *"This LinkedIn post sounds like ChatGPT, make it sound like me"* → **human-writing** rewrites it, keeps every fact, and lints the result
 
-Some phases of the growth engine generate real media. Image/video generation uses the [Higgsfield MCP](https://higgsfield.ai) and animations use [Remotion](https://remotion.dev). If neither is available, the skill still delivers strategy and simulation on text concepts, honestly.
+Some phases of the growth engine generate real media. Images and video come from the bundled POPJAM server (or from [Higgsfield](https://higgsfield.ai), if you've connected it), and animations use [Remotion](https://remotion.dev). If none of them is available, the skill still delivers strategy and simulation on text concepts, honestly.
 
 ## Repo structure
 
@@ -154,7 +161,8 @@ skills/
 ├── ad-platform-safe-zones/
 ├── remotion-render-pitfalls/
 ├── art-motion/
-└── human-writing/
+├── human-writing/
+└── popjam-get-started/
 ```
 
 Each skill follows the [Agent Skills specification](https://agentskills.io/specification): a `SKILL.md` with `name` + `description` frontmatter, and progressive disclosure, where references are read only when their phase begins, keeping context lean.

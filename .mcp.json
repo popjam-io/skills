@@ -2,7 +2,20 @@
   "mcpServers": {
     "popjam": {
       "type": "http",
-      "url": "https://api.popjam.io/mcp"
+      "url": "https://api.popjam.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://zxfzgtgmfbrolrqsyscv.supabase.co/auth/v1/oauth/authorize",
+            "tokenUrl": "https://zxfzgtgmfbrolrqsyscv.supabase.co/auth/v1/oauth/token",
+            "registrationUrl": "https://zxfzgtgmfbrolrqsyscv.supabase.co/auth/v1/oauth/clients/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

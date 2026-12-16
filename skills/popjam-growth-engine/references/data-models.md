@@ -26,7 +26,7 @@ Format rules, from POPJAM's Content model:
 - **Visual set:** `is_visual` = format ∈ {`IMAGE`, `VIDEO`, `SHORT`, `ANIMATION`}. Visual formats route through media generation; non-visual formats must never be dispatched to it.
 - **Forced formats per subject type:** `AD` uses the full enum (`TEXT`/`IMAGE`/`VIDEO`/`SHORT`/`ANIMATION`); `POST` and `BLOG` are always `IMAGE`; `EMAIL` and `PRESENTATION` are always `TEXT`.
 - **Aspect ratios** (image): `"1:1" | "2:3" | "3:2" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "21:9"`.
-- **Media model literals** (recorded in `media.model` for provenance): image `"gpt" | "gemini" | "gemini-pro"` (POPJAM default `gemini-pro`), video `"veo3" | "sora-2" | "sora-2-pro"` (default `veo3`), animation `"remotion"`. When generating via Higgsfield MCP instead, record the actual Higgsfield model id string — see [higgsfield-media.md](higgsfield-media.md).
+- **Media model literals** (recorded in `media.model` for provenance): image `"gpt" | "gemini" | "gemini-pro"` (POPJAM default `gemini-pro`), video `"veo3" | "sora-2" | "sora-2-pro"` (default `veo3`), animation `"remotion"`. When another tool made the media, record the model id it reports — see [media.md](media.md).
 
 ## brand.json — the style contract
 
@@ -187,12 +187,12 @@ Core fields map 1:1 to POPJAM's `AdDraft` (the LLM output contract for ad genera
   "og_id": null,                            // "Original this is a variant of (None ⇒ this is an original)"
   "reasoning": null,                        // "Why this variant differs from its original (variants only)"
 
-  // ---- media block (null until generated; see higgsfield-media.md) ----
+  // ---- media block (null until generated; see media.md) ----
   "media": {
     "url": "https://...",                   // remote asset URL, or
     "path": "creatives/con-hustle-01/short.mp4",  // local downloaded copy (prefer both)
     "aspect_ratio": "9:16",                 // from the aspect-ratio literal set
-    "model": "veo3",                        // model literal or Higgsfield model id
+    "model": "veo3",                        // model literal or the id the tool reports
     "kind": "video",                        // MediaKind: "image" | "video" | "slides"
     "logo_ok": false                        // did the brand logo survive generation intact? (POPJAM measures ~30% fidelity — generation models redraw logos)
   }

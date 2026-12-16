@@ -49,8 +49,9 @@ read the plugin.
 - **Skills:** run inside the user's agent and send nothing to POPJAM. They read
   local files the user names and public web pages the user asks to research,
   and write only to the working folder.
-- **Higgsfield:** `popjam-growth-engine` generates media through the Higgsfield
-  MCP server only when the user has connected it themselves.
+- **Media:** `popjam-growth-engine` makes media through the POPJAM server when
+  the user is signed in, and through Higgsfield only when the user has connected
+  it themselves.
 - **POPJAM MCP server** (`https://api.popjam.io/mcp`, OAuth sign-in): tool
   arguments (briefs, URLs, ad copy, audience descriptions, workspace IDs) go to
   POPJAM and results come from the user's own workspace. Campaigns, media and
@@ -96,11 +97,20 @@ read the plugin.
 
 ### Compliance acknowledgments to read carefully
 
+**Ask Anthropic before submitting.** Its directory policy lists connectors that
+generate images, video or audio with AI, and connectors that move money, as not
+accepted. POPJAM's media tools fall under the first. Write to
+mcp-review@anthropic.com and get an answer in writing before filling in the
+form. The server already works in Claude as a custom connector, with or without
+a listing.
+
 All seven are required. Three apply directly to POPJAM:
 
 - **Financial transactions:** tools spend POPJAM credits, and the managed
-  campaign tools start, pause and switch ads on the user's connected ad
-  accounts, which spends their ad budget.
+  campaign tools prepare, start, pause and switch ads on the user's connected
+  ad accounts, which spends their ad budget. A campaign starts only after a
+  person allowed to approve spend confirms it. PJ shows no plans and takes no
+  payments here.
 - **AI media generation:** `generate_image`, `generate_video`,
   `generate_animation` and `generate_carousel` create media.
 - **Conversation data collection:** `copilot` keeps its conversation history

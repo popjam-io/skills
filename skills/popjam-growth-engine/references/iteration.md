@@ -72,9 +72,9 @@ If the original has media (format IMAGE, VIDEO, SHORT, or ANIMATION), the varian
 `media_description` must "build on the original visual and evolve it — do not start from a blank
 slate" (verbatim from POPJAM's variant prompt). Concretely:
 
-- Pass the original asset from `creatives/<concept-id>/` as a **reference image** to the Higgsfield
-  generation call (image-to-image), so the variant visibly descends from the original instead of
-  rolling a new random composition. Full media procedure: [higgsfield-media.md](higgsfield-media.md).
+- Pass the original asset from `creatives/<concept-id>/` as a **reference image** if the
+  media tool takes one (image-to-image), so the variant visibly descends from the original instead of
+  rolling a new random composition. Full media procedure: [media.md](media.md).
 - Write the new `media_description` (always English) as a delta on the original: what stays, what
   changes, and why the change addresses the insight.
 - Download the result to `creatives/<concept-id>-vN/` and fill `media` in the variant JSON,
@@ -214,7 +214,7 @@ debug.
   fixable problems.
 - **Scale** the segment whose concepts hit strong (≥ 75) or whose variant trend is steepest:
   generate fresh concepts with learning mode ON to widen coverage of angles, upgrade the winning
-  concept's format (IMAGE → SHORT or VIDEO — see [higgsfield-media.md](higgsfield-media.md)), and
+  concept's format (IMAGE → SHORT or VIDEO — see [media.md](media.md)), and
   present it to the user as the recommended segment with the leaderboard as evidence.
 
 **Stopping criteria.** Stop iterating a concept after **2 consecutive rounds without score

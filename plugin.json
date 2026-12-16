@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "popjam-skills",
-  "version": "1.4.2",
-  "description": "Generate ads, segment target audiences, and simulate reactions with synthetic personas.",
+  "version": "1.5.0",
+  "description": "Research a market, define target audiences, make ads and test them with synthetic personas before you run them.",
   "author": {
     "name": "POPJAM OÜ",
     "email": "info@popjam.io",
@@ -22,25 +22,33 @@
     "com.openai": {
       "interface": {
         "displayName": "POPJAM",
-        "shortDescription": "Generate ads, segment audiences, and simulate persona reactions.",
-        "longDescription": "Turn a campaign brief or website into target audience segments and ready-to-run ad creatives, then simulate reactions with synthetic personas to learn what resonates before launch.",
+        "shortDescription": "Make ads and test them first",
+        "longDescription": "POPJAM helps marketers and small brands make ads, and see how people may react before the ads run.\n\nWhat you can do:\n- Research a market or read a public web page, with sources.\n- Turn a brief into clear target audiences.\n- Draft ad concepts for the platforms you use, then turn one into a finished image, video, animation or carousel.\n- Build a whole campaign from one website: research, audiences, synthetic personas, ads, simulated reactions and improved versions.\n- Read results from the Meta and Google Ads accounts you connected to POPJAM.\n- Ask PJ, POPJAM's AI, about your brand, audiences, ads and results.\n\nThe plugin also has skills that need no POPJAM account: landing pages, brand guidelines, brand voice, ad sizes and safe zones, motion design, and copy that sounds like a person wrote it.\n\nGood to know:\n- The connected tools need a POPJAM account. Your work is saved in your POPJAM workspace, and finished media and campaigns use the credits in your account.\n- Reactions come from synthetic personas. They are a prediction, not a survey of real people.\n- A paid campaign starts only after someone allowed to approve its budget confirms it.",
         "developerName": "POPJAM OÜ",
-        "category": "Marketing",
+        "category": "Creativity",
         "capabilities": [
-          "Ad generation",
-          "Target audience segmentation",
-          "Synthetic-persona simulation"
+          "Market research",
+          "Target audiences",
+          "Ad concepts",
+          "Image, video, animation and carousel ads",
+          "Simulated reactions from synthetic personas",
+          "Ad account reports"
         ],
         "websiteURL": "https://popjam.io/mcp",
+        "supportURL": "https://popjam.io/support",
         "privacyPolicyURL": "https://popjam.io/privacy",
         "termsOfServiceURL": "https://popjam.io/terms",
-        "brandColor": "#FF0051",
         "defaultPrompt": [
-          "Define target audience segments for my product and explain who each ad should speak to.",
-          "Turn https://popjam.io/pricing into three ready-to-test ad concepts.",
-          "Simulate how synthetic personas in my target audiences would react to this ad."
-        ]
-      }
+          "Define target audiences for my product and explain who each ad should speak to.",
+          "Turn my website into three ad concepts for Instagram.",
+          "Show how my target audience might react to this ad before I run it."
+        ],
+        "brandColor": "#FF0051",
+        "brandColorDark": "#FF0051",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/popjam-get-started/SKILL.md"
     }
   }
 }

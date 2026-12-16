@@ -31,7 +31,7 @@ Before simulating, check the concept JSON in `concepts/<concept-id>.json`:
   `media.path`/`media.url` is missing or the file doesn't exist under `creatives/<concept-id>/`,
   **refuse to simulate**. POPJAM hard-fails this (`is_awaiting_media`) because vision-based
   judging is mandatory — personas reacting to a text description of an imaginary image produce
-  worthless data. Send the concept back to [higgsfield-media.md](higgsfield-media.md) and log
+  worthless data. Send the concept back to [media.md](media.md) and log
   the refusal in `log.md`.
 - Text-only formats (e.g. a plain search ad or email) simulate without media.
 

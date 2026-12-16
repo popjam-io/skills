@@ -4,7 +4,7 @@ description: >-
   Run POPJAM's full ad-creation pipeline end to end: research a brand and its products from a
   single website URL, discover and rank target audience segments, synthesize a bias-corrected
   synthetic persona panel (an AI user-research panel), strategize ad angles and hooks per
-  audience and platform, generate real ad creatives (images/video via Higgsfield MCP, Remotion
+  audience and platform, generate real ad creatives (images, video, Remotion
   animations), simulate every persona's reaction with deterministic engagement scoring, and
   iterate variants until the highest-leverage audience + creative combination emerges. Use this
   whenever the user wants ads, ad creatives, marketing campaigns, campaign strategy, audience
@@ -59,7 +59,7 @@ and continue from where the last run stopped instead of regenerating.
 | 2. Audiences | [audiences.md](references/audiences.md) | audiences/*.json (2 default, 3-5 tournament) |
 | 3. Personas | [personas.md](references/personas.md) | personas/<aud>/*.json (10/audience default) |
 | 4. Strategy | [strategy.md](references/strategy.md) | strategy/*-angles.json, concepts/*.json |
-| 5. Media | [higgsfield-media.md](references/higgsfield-media.md) or [remotion-animations.md](references/remotion-animations.md) | creatives/*, concept media blocks |
+| 5. Media | [media.md](references/media.md) or [remotion-animations.md](references/remotion-animations.md) | creatives/*, concept media blocks |
 | 6. Simulate | [simulation.md](references/simulation.md) | simulations/*, leaderboard.md |
 | 7. Iterate | [iteration.md](references/iteration.md) | variant concepts, updated leaderboard, log.md verdicts |
 
@@ -84,10 +84,10 @@ whether media spend is okay this session. Then stop asking and run.
    the file), not the media_description. Text-format concepts simulate on copy alone.
 5. **Comparability**: variants re-simulate against the *same* persona panel; note it in the
    insight when the panel or model changed (drift), because those scores aren't comparable.
-6. **Honest media or no media.** Real generations via Higgsfield MCP (discover via ToolSearch),
-   real renders via Remotion. If the tooling is missing, say so and deliver strategy +
+6. **Honest media or no media.** Real generations with the media tools this session has
+   ([media.md](references/media.md)), real renders via Remotion. If there are none, say so and deliver strategy +
    simulation on text concepts — never describe an asset as generated when it wasn't.
-7. **Money has gates.** Preflight generation cost (`get_cost:true`), announce the batch plan
+7. **Money has gates.** Check what a batch costs where the tool can tell you, announce the batch plan
    once per phase, default text-first: media credits go to concepts that survived a
    simulation round, not to exploration.
 8. **Language split**: ad copy in the brand's language (BCP-47 from brand.json);

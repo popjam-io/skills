@@ -57,7 +57,7 @@ POPJAM's merge rules — observed styling wins over anything you inferred from r
 - **Typography**: prefer the heading font family, then the primary/body font, then the first
   font you can find. One concise descriptor string, usable directly in HTML.
 
-If the Higgsfield MCP is connected, its `show_marketing_studio` tool can fetch a **brand kit**
+If the user has connected Higgsfield, its `show_marketing_studio` tool can fetch a **brand kit**
 from a URL server-side (logo, colors, fonts, tone) — use it as an accelerator, then
 cross-check the result against the CSS you observed; it is a convenience, not the authority.
 
