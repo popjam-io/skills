@@ -78,9 +78,12 @@ Cases 1 to 3 save nothing. Case 5 spends credits for one image.
 
 ## The demo video
 
-Required for review. A screen recording of ChatGPT with the plugin connected: sign in, run the review
-cases, and show the confirmation before the image is made. Host it where a reviewer can open it without
-an account, and put the link in `review.demo_recording_url`.
+Required for review. It shows ChatGPT with the plugin connected: the sign-in and the review cases. Host
+it where a reviewer can open it without an account, and put the link in the portal or in
+`review.demo_recording_url`.
+
+ChatGPT decides itself whether to ask before case 5 saves the ad and starts its image. On 2026-12-16 it
+didn't ask, so say that in the video and in the reviewer's sign-in steps.
 
 ## After it is published
 
