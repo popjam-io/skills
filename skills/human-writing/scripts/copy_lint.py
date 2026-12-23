@@ -3,7 +3,7 @@
 Standard library only. The rules live in ``patterns.json`` beside this file: ``block`` rules are high-precision
 tells worth a rewrite, ``score`` rules are fuzzy signals that only count toward the slop score. English (``en``)
 and Turkish (``tr``) have phrase lists; the structural checks run in any language, and a language without phrase
-lists gets only those.
+lists gets only those. Paid ads (``--ad``) add their own rules and drop the ones that punish how real ads are laid out.
 
 A habit the writer's own samples show is not a tell for that writer: pass ``--samples`` (or ``allow`` from
 :func:`voice_habits`) and every rule the samples trigger is skipped.
@@ -13,6 +13,8 @@ Usage::
     python3 copy_lint.py post.txt --lang en
     python3 copy_lint.py - --lang tr --samples my_posts.txt < draft.txt
     python3 copy_lint.py post.txt --lang en --json
+    python3 copy_lint.py ad.txt --lang tr --ad              # ad body or on-visual text
+    python3 copy_lint.py headline.txt --lang tr --headline  # an ad headline
 
 Exit status: 1 when a blocking tell is found, else 0.
 
@@ -37,6 +39,8 @@ PATTERNS_PATH = Path(__file__).with_name("patterns.json")
 
 BLOCK = "block"
 SCORE = "score"
+# The one channel with rules of its own: paid ads and the words on their visuals.
+AD = "ad"
 # How much each finding weighs in the slop score (tells per 100 words).
 WEIGHTS = {BLOCK: 3.0, SCORE: 1.0}
 # A rule reports at most this many distinct matches.
@@ -63,6 +67,8 @@ class Rule:
     scope: str = "any"
     min_count: int = 1
     plain_text_only: bool = False
+    channel: str | None = None
+    skip_channels: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -123,6 +129,8 @@ def _rule(raw: dict[str, Any]) -> Rule:
         scope=str(raw.get("scope", "any")),
         min_count=int(raw.get("min_count", 1)),
         plain_text_only=bool(raw.get("plain_text_only", False)),
+        channel=raw.get("channel"),
+        skip_channels=frozenset(raw.get("skip_channels", ())),
     )
 
 
@@ -202,8 +210,12 @@ _CHECKS = {
 }
 
 
-def _applies(rule: Rule, lang: str | None, markdown: bool) -> bool:
+def _applies(rule: Rule, lang: str | None, markdown: bool, channel: str | None, headline: bool) -> bool:
     if rule.plain_text_only and markdown:
+        return False
+    if (rule.channel and rule.channel != channel) or channel in rule.skip_channels:
+        return False
+    if rule.scope == "headline" and not headline:
         return False
     return rule.lang == "*" or rule.lang == lang
 
@@ -215,12 +227,15 @@ def lint(
     markdown: bool = False,
     allow: Iterable[str] = (),
     rules: Sequence[Rule] | None = None,
+    channel: str | None = None,
+    headline: bool = False,
 ) -> list[Finding]:
     """Every tell in ``text``: blocking findings first, then scored ones, in rule order.
 
     ``lang``: a BCP 47 code (only its base language is used); ``None`` runs the structural rules only.
     ``markdown``: the channel renders markdown (Reddit), so markup is not a tell. ``allow``: rule ids to skip, or
     ``"rule=phrase"`` for one phrase of a rule, usually the writer's own habits (:func:`voice_habits`).
+    ``channel``: ``"ad"`` for paid ads and the words on their visuals. ``headline``: ``text`` is one headline.
     """
     language = base_language(lang)
     skipped = set(allow)
@@ -228,7 +243,7 @@ def lint(
     tail = _last_paragraph_start(text)
     findings: list[Finding] = []
     for rule in rules if rules is not None else load_rules():
-        if rule.id in skipped or not _applies(rule, language, markdown):
+        if rule.id in skipped or not _applies(rule, language, markdown, channel, headline):
             continue
         if rule.kind == "check":
             check = _CHECKS.get(rule.id)
@@ -255,14 +270,22 @@ def lint(
     return sorted(findings, key=lambda f: f.level != BLOCK)
 
 
-def voice_habits(samples: Iterable[str], *, lang: str | None, markdown: bool = False) -> frozenset[str]:
+def voice_habits(
+    samples: Iterable[str], *, lang: str | None, markdown: bool = False, channel: str | None = None
+) -> frozenset[str]:
     """What the writer's own samples do, so it is not a tell for them: for a phrase rule, the phrases they use
-    (``"stock_phrase=at the end of the day"``); for any other rule, the rule as a whole (``"dash_connector"``)."""
+    (``"stock_phrase=at the end of the day"``); for any other rule, the rule as a whole (``"dash_connector"``).
+
+    In the ad channel a sample's first line is also read as its headline."""
     phrase_rules = {rule.id for rule in load_rules() if rule.kind == "phrases"}
     language = base_language(lang)
     habits: set[str] = set()
     for sample in samples:
-        for finding in lint(sample, lang=lang, markdown=markdown):
+        findings = lint(sample, lang=lang, markdown=markdown, channel=channel)
+        if channel == AD and sample.strip():
+            first_line = sample.strip().splitlines()[0]
+            findings += lint(first_line, lang=lang, markdown=markdown, channel=channel, headline=True)
+        for finding in findings:
             in_phrases = finding.rule in phrase_rules
             habits.add(f"{finding.rule}={fold(finding.match, language)}" if in_phrases else finding.rule)
     return frozenset(habits)
@@ -288,15 +311,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--lang", default=None, help="BCP 47 language of the copy (en, tr); omit for structure only")
     parser.add_argument("--samples", default=None, help="the writer's own posts, separated by blank-line '---'")
     parser.add_argument("--markdown", action="store_true", help="the channel renders markdown (Reddit)")
+    parser.add_argument("--ad", action="store_true", help="paid ad copy or the words on a visual")
+    parser.add_argument("--headline", action="store_true", help="the text is one ad headline (implies --ad)")
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = parser.parse_args(argv)
 
     text = _read(args.path)
+    channel = AD if args.ad or args.headline else None
     allow: frozenset[str] = frozenset()
     if args.samples:
         samples = [s for s in re.split(r"\n-{3,}\n", _read(args.samples)) if s.strip()]
-        allow = voice_habits(samples, lang=args.lang, markdown=args.markdown)
-    findings = lint(text, lang=args.lang, markdown=args.markdown, allow=allow)
+        allow = voice_habits(samples, lang=args.lang, markdown=args.markdown, channel=channel)
+    findings = lint(text, lang=args.lang, markdown=args.markdown, allow=allow, channel=channel, headline=args.headline)
     blocking = [f for f in findings if f.blocking]
     if args.json:
         print(

@@ -1,6 +1,6 @@
 ---
 name: human-writing
-description: Write or fix short copy so it does not read as AI-written. LinkedIn text posts come first, written by a person on their own profile or by a company Page, then X posts, Instagram captions, short emails and other social copy, in English and Turkish. Bundles a deterministic lint (scripts/copy_lint.py) for the tells readers spot, such as em dashes between clauses, contrasts with a claim nobody made, stock lines, reveal questions, engagement-bait closers, one sentence per line and markdown in a feed, plus a rewrite process that keeps every fact, name, number and quote. The writer's own past posts override the rules. Use it whenever the user wants to write, rewrite, edit, humanize, de-AI or check a post, caption or email, says a draft sounds like ChatGPT, AI, generic, salesy or "too LinkedIn", wants a LinkedIn post from notes or facts, or wants copy in their own voice, even if they never mention AI.
+description: Write or fix short copy so it does not read as AI-written. LinkedIn text posts come first, then paid ads (headline, body, button and the words printed on the visual), X posts, Instagram captions, short emails and other social copy, in English and Turkish. Bundles a deterministic lint (scripts/copy_lint.py) for the tells readers spot, such as em dashes between clauses, contrasts with a claim nobody made, stock lines, reveal questions, engagement-bait closers, one sentence per line and markdown in a feed, plus a rewrite process that keeps every fact, name, number and quote. The writer's own past posts override the rules. Use it whenever the user wants to write, rewrite, edit, humanize, de-AI or check a post, ad, caption or email, says a draft sounds like ChatGPT, AI, generic, salesy or "too LinkedIn", wants a LinkedIn post from notes or facts, or wants copy in their own voice, even if they never mention AI.
 license: MIT
 metadata:
   author: POPJAM (https://popjam.io)
@@ -26,6 +26,8 @@ There are three parts: the rules below, a rewrite process that never loses a fac
 - Making a draft sound like one writer, given a few of their real posts.
 
 LinkedIn text posts come first. For any LinkedIn post, read `references/linkedin.md` before writing, whether a person posts it on their own profile or a company posts it on its Page.
+
+Paid ads work differently from posts: they lead with the product and the offer, and stop. For any ad, or any words that go on an image or video, read `references/ads.md` before writing, and `references/turkish-ads.md` when it is in Turkish.
 
 Leave informal human writing alone: lowercase, slang, fragments, abbreviations and anger at full strength are a person's voice. Rewrite it only when it shows two unrelated tells, or any chatbot residue. A watched phrase inside a quote, a name or a title stays, and so do code and data. Text with no tells comes back unchanged, and you say so.
 
@@ -168,11 +170,14 @@ python3 scripts/copy_lint.py - --lang en < post.txt                     # from s
 python3 scripts/copy_lint.py post.txt --lang en --samples my_posts.txt  # the writer's habits allowed
 python3 scripts/copy_lint.py post.txt --lang en --json                  # machine-readable
 python3 scripts/copy_lint.py post.md --lang en --markdown               # a channel that renders markdown (Reddit)
+python3 scripts/copy_lint.py ad.txt --lang tr --ad                      # ad body, or the words on a visual
+python3 scripts/copy_lint.py headline.txt --lang tr --headline          # one ad headline
 ```
 
 - Exit status 1 means at least one blocking tell, 0 means none. Rewrite until it exits 0, then do the judgment read.
 - `block` rules are high-precision tells, each worth a rewrite. `score` rules are fuzzy: one is fine, a cluster is not. The slop score is weighted tells per 100 words (a blocking tell weighs 3, a scored one 1); lower is better.
 - `--lang` takes `en` or `tr`. Without it, only the structural checks run (dashes, markdown, one sentence per line, repeated openings, emoji bullets, Title Case headings). For Turkish always pass `--lang tr`, which folds a capital I to ı and İ to i the Turkish way so capitalized Turkish phrases still match. Run mixed-language copy once per language.
+- `--ad` adds the rules for paid ads and drops the ones about line breaks and emoji, because real ads are laid out that way. `--headline` also checks the shape of one headline (two clipped sentences, a question, a final full stop).
 - `--json` prints `blocking`, `scored`, `words`, `slop_score`, `allowed_by_samples` and `findings` (each with `rule`, `level`, `match`, `why`, `fix`).
 - The rules live in `scripts/patterns.json`. POPJAM's backend vendors both files byte for byte, so change them here first.
 
@@ -185,6 +190,8 @@ The lint knows phrases and shapes. It cannot tell whether a fact is true, whethe
 | `references/tells.md` | Step 3, or when someone asks why a line reads as AI. The catalog, strongest tells first, each with the fix and the lint rule that catches it. |
 | `references/rewrite-process.md` | The first time you run the process, for a high-stakes piece, and whenever you score. Rubric and worked example. |
 | `references/linkedin.md` | Any LinkedIn post, as a person or as a company Page: the first 140 characters, length, hashtags, links, closers, three full examples. |
+| `references/ads.md` | Any paid ad, and any words that go on an image or in a video: how real ads are built, the tells of generated ones, how to fix a draft without losing a fact. |
+| `references/turkish-ads.md` | Any ad in Turkish. Written in Turkish: fixed offer phrases, words that smell of translation, before/after pairs, spelling and ad rules. |
 | `references/english.md` | Copy in English: plain-word swaps, contractions, jargon, notes for writers whose first language is not English. |
 | `references/turkish.md` | Copy in Turkish. Written in Turkish, for a native reader: the habits of Turkish AI copy and what natural Turkish posts sound like. |
 | `references/examples.md` | Before writing a format you have not done yet: X posts, Instagram captions, short emails, a Turkish LinkedIn post. |

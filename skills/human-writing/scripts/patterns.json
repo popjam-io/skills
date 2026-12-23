@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "about": "Rules for copy_lint.py. level 'block' is a high-precision tell worth a rewrite; 'score' is a fuzzy signal that only counts toward the slop score. kind 'phrases' matches whole words (case-folded; 'prefix' lets a phrase match the start of a longer word), 'regex' runs on case-folded text, 'check' is a built-in structural check. scope 'last_paragraph' looks only at the closing paragraph. min_count: how many matches before the rule fires. plain_text_only: skipped where markdown renders. Keep in sync with the POPJAM backend copy (popjam/utils/copy_lint/patterns.json).",
+  "version": 2,
+  "about": "Rules for copy_lint.py. level 'block' is a high-precision tell worth a rewrite; 'score' is a fuzzy signal that only counts toward the slop score. kind 'phrases' matches whole words (case-folded; 'prefix' lets a phrase match the start of a longer word), 'regex' runs on case-folded text, 'check' is a built-in structural check. scope 'last_paragraph' looks only at the closing paragraph. min_count: how many matches before the rule fires. plain_text_only: skipped where markdown renders. channel 'ad': the rule runs only on paid ads (--ad); skip_channels: the rule is off there. scope 'headline' runs only on a headline (--headline). Keep in sync with the POPJAM backend copy (popjam/utils/copy_lint/patterns.json).",
   "rules": [
     {
       "id": "dash_connector",
@@ -27,7 +27,10 @@
       "level": "block",
       "kind": "check",
       "why": "One short sentence per line ('broetry') reads as an engagement formula, and readers skim past it.",
-      "fix": "Group related sentences into short paragraphs of two to four sentences."
+      "fix": "Group related sentences into short paragraphs of two to four sentences.",
+      "skip_channels": [
+        "ad"
+      ]
     },
     {
       "id": "repeated_openings",
@@ -35,7 +38,10 @@
       "level": "score",
       "kind": "check",
       "why": "Three or more paragraphs that open with the same word read as a template.",
-      "fix": "Vary how paragraphs start; lead with the subject or the detail that matters."
+      "fix": "Vary how paragraphs start; lead with the subject or the detail that matters.",
+      "skip_channels": [
+        "ad"
+      ]
     },
     {
       "id": "emoji_bullets",
@@ -43,7 +49,10 @@
       "level": "score",
       "kind": "check",
       "why": "Emoji used as bullet points are a stock AI and growth-hacker format.",
-      "fix": "Write the points as sentences, or use plain hyphens if a list is really needed."
+      "fix": "Write the points as sentences, or use plain hyphens if a list is really needed.",
+      "skip_channels": [
+        "ad"
+      ]
     },
     {
       "id": "title_case_heading",
@@ -51,7 +60,10 @@
       "level": "score",
       "kind": "check",
       "why": "Title Case headings inside a social post read as a generated article, not a person talking.",
-      "fix": "Drop the heading, or write it as a normal sentence."
+      "fix": "Drop the heading, or write it as a normal sentence.",
+      "skip_channels": [
+        "ad"
+      ]
     },
     {
       "id": "stock_phrase",
@@ -493,7 +505,6 @@
       "kind": "phrases",
       "prefix": true,
       "phrases": [
-        "günün sonunda",
         "oyunun kurallarını değiştir",
         "oyunun kurallarını yeniden yaz",
         "bir üst seviyeye taşı",
@@ -519,6 +530,15 @@
       ],
       "why": "Çeviri kokan ya da yapay zekâ metinlerinden tanınan kalıp bir ifade.",
       "fix": "Söylemek istediğinizi kendi cümlenizle, düz söyleyin ya da cümleyi çıkarın."
+    },
+    {
+      "id": "stock_phrase",
+      "lang": "tr",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "(?:^|(?<=[.!?:] ))günün sonunda\\b",
+      "why": "Cümle başında 'günün sonunda', İngilizce 'at the end of the day' deyiminin çevirisidir. Gerçekten bir günün bitişini anlatan 'yoğun bir günün sonunda' sorun değil.",
+      "fix": "Deyimi silin, sonucu düz söyleyin."
     },
     {
       "id": "not_x_but_y",
@@ -718,6 +738,415 @@
       "pattern": "\\b[\\w'-]+, [\\w'-]+,? (?:ve|veya|ya da) [\\w'-]+\\b",
       "why": "Arka arkaya üçlü sıralamalar modelin varsayılan ritmidir.",
       "fix": "İki öğe ya da tek bir somut örnek kullanın."
+    },
+    {
+      "id": "ad_contrast",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "[^.!?\\n,;:]{0,40}\\bdeğil[,;:]\\s*\\w[^.!?\\n]{0,40}|[^.!?\\n,;:]{0,40}\\bdeğil\\.\\s+(?:asıl|aslında|sadece|yalnızca|bu|tam|gerçek)\\b",
+      "why": "'X değil, Y' kalıbı yapay zekâ reklamlarının en tanınan cümlesi. Türk markaları reklamda neredeyse hiç kullanmaz.",
+      "fix": "Olanı söyleyin, olmayanı silin. 'Bir yatak değil, uyku yatırımı' yerine '10 yıl garantili yatak'."
+    },
+    {
+      "id": "ad_clipped_headline",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^(?=(?:\\S+\\s+){1,13}\\S+$)[^.!?\\n]{2,48}[.?]\\s+[^.!?\\n]{2,48}[.!?]?$",
+      "why": "İki kesik cümleden kurulan başlık ('Valiz hazır. Peki sen?') İngilizce reklam ritmidir. Türk markalarının başlıklarında görülmüyor.",
+      "fix": "Tek bir ifade yazın: ürün, fiyat, fırsat ya da tarih. Fiil şart değil."
+    },
+    {
+      "id": "ad_question_headline",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^[^\\n]*\\?[^\\n]*$",
+      "why": "Soruyla açılan başlık yapay zekâ reklamlarında çok sık, gerçek reklamlarda seyrektir.",
+      "fix": "Sorunun cevabını başlık yapın."
+    },
+    {
+      "id": "ad_headline_full_stop",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^[^.!?\\n]{2,90}[^.!?\\s]\\.$",
+      "why": "Türk reklam başlıkları nadiren noktayla biter.",
+      "fix": "Sondaki noktayı kaldırın."
+    },
+    {
+      "id": "ad_staged_question",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "(?:^|(?<=[.!?] ))peki\\b[^.!?\\n]{0,90}\\?",
+      "why": "'Peki ...?' ile kurulan soru, reklamı makale girişine çevirir.",
+      "fix": "Soruyu silin, cevabı söyleyin."
+    },
+    {
+      "id": "ad_togetherness",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\bbirlikte\\b[^.!?\\n]{0,45}(?:elim|alım)\\b",
+      "why": "'Birlikte seçelim, birlikte bakalım' kapanışı İngilizce 'let's ... together' çevirisi gibi okunur.",
+      "fix": "Ne yapılacağını söyleyin: 'WhatsApp'tan yazın', 'Randevu alın', 'Hemen sipariş ver'."
+    },
+    {
+      "id": "ad_not_required",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\bzorunda (?:değil|kalma|bırakma)\\w*|\\bgerek yok\\b|\\bgerekmez\\b|\\bgerekmiyor\\b",
+      "why": "'... zorunda değilsiniz', '... gerek yok' okurun dile getirmediği bir itiraza cevap verir.",
+      "fix": "Elde ne varsa onu söyleyin: 'Montaj dahil', 'Kart bilgisi istemiyoruz'."
+    },
+    {
+      "id": "ad_staged_reveal",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "\\bsürpriz\\w* (?:yok|olmaz|olmasın)\\b|\\b(?:asıl|gerçek) (?:fark|soru|mesele|lüks|konfor|zarafet)\\b|\\bsırrı\\b[^.!?\\n]{0,40}\\b(?:gizli|saklı)\\b|\\b(?:olmayan|bilmediği|aradığı) o (?:detay|fark|dokunuş)\\b",
+      "why": "Sahnelenmiş açıklama kalıbı: 'sürpriz yok', 'asıl fark', 'sırrı ... gizli', 'işte o detay'.",
+      "fix": "Gizlenen şeyi doğrudan yazın."
+    },
+    {
+      "id": "ad_same_different",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "\\baynı \\w+[^.!?\\n]{0,30}[,.] (?:iki|farklı|başka|bambaşka)\\b",
+      "why": "'Aynı X, iki Y' kalıbı İngilizce 'Same X. Different Y.' çevirisidir.",
+      "fix": "Farkı adıyla söyleyin."
+    },
+    {
+      "id": "ad_starts_at",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\b\\w+(?:de|da|te|ta|le|la|den|dan|ten|tan) (?:başlar|gizli|saklı)(?=[.!,\\n]|$)",
+      "why": "'X, Y'de başlar' ve 'X, Y'de gizli' özlü söz kalıbıdır, bilgi vermez.",
+      "fix": "Ürünü ve gerçek özelliğini yazın."
+    },
+    {
+      "id": "ad_mood_noun",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "phrases",
+      "phrases": [
+        "ritüel",
+        "ritüeli",
+        "ritüeline",
+        "ritüelin",
+        "ritüeliniz",
+        "ritüelinize",
+        "siluet",
+        "silueti",
+        "siluetin",
+        "zarif bir dokunuş",
+        "sıcak bir dokunuş",
+        "modern bir dokunuş",
+        "şık bir dokunuş",
+        "modern bir duruş",
+        "şık bir duruş",
+        "zarif bir duruş",
+        "güçlü bir duruş",
+        "imza parça",
+        "imza parçası",
+        "derinlik kat",
+        "derinlik katar",
+        "derinlik katan",
+        "karakter kat",
+        "karakter katar",
+        "karakter katan",
+        "karakter katmanın",
+        "hareket kat",
+        "hareket katar",
+        "ışıltı kat",
+        "ışıltı katar",
+        "sıcaklık kat",
+        "sıcaklık katar",
+        "denge kurar",
+        "eşlik eder",
+        "eşlik ediyor",
+        "eşlik eden",
+        "eşlikçin",
+        "eşlikçiniz"
+      ],
+      "why": "Türkçe reklamda kimsenin kullanmadığı soyut ürün dili.",
+      "fix": "Soyut sözcüğün yerine özelliği yazın: kumaş, ölçü, renk, fiyat."
+    },
+    {
+      "id": "ad_abstract_verb",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "phrases",
+      "prefix": true,
+      "phrases": [
+        "netleş",
+        "deneyimle",
+        "yeniden tanımla",
+        "optimize ed"
+      ],
+      "why": "Sözcüğü sözcüğüne çeviri kokan fiil.",
+      "fix": "Gündelik fiili kullanın: 'netleş-' yerine 'belli olsun', 'sunar' yerine 'var'."
+    },
+    {
+      "id": "ad_calque",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "phrases",
+      "prefix": true,
+      "phrases": [
+        "kucaklayın",
+        "kucakla ",
+        "kilidini aç",
+        "kilidini açın",
+        "parmaklarınızın ucunda",
+        "parmaklarının ucunda",
+        "hidrasyon",
+        "uygun maliyetli",
+        "yeni varışlar",
+        "ücretsiz gönderim",
+        "faizsiz ödeme",
+        "faizsiz taksit",
+        "çabasız şıklık",
+        "çabasız",
+        "sorunsuz bir deneyim",
+        "sorunsuz deneyim",
+        "devrim niteliğinde",
+        "bizimle sohbet edin",
+        "yerinizi güvence altına al",
+        "yerini güvence altına al",
+        "size teşekkür edecek",
+        "sana teşekkür edecek",
+        "gücünü keşfe",
+        "kahramanınız",
+        "kahramanın olacak",
+        "oyunu değiştiren",
+        "sınırlı süreli teklif",
+        "şimdi alışveriş yap",
+        "daha fazlasını öğren",
+        "daha fazla bilgi edin",
+        "şimdi stokta",
+        "bir teklif isteyin",
+        "alıntı alın",
+        "ekstra mil",
+        "kutudan çıkar çıkmaz",
+        "gününüzü yakala",
+        "anı yakala",
+        "anahtar parça",
+        "berrak cil",
+        "berrak bir cil",
+        "sakin cil"
+      ],
+      "why": "İngilizceden sözcük sözcük çevrilmiş, Türkçede kullanılmayan ifade.",
+      "fix": "Gündelik karşılığını yazın: 'yeni sezon', 'ücretsiz kargo', 'peşin fiyatına taksit', 'cebinizde', 'uygun fiyatlı'."
+    },
+    {
+      "id": "ad_format",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "-%\\s?\\d|\\b\\d+(?:[.,]\\d+)?\\s?%(?=\\s|$|[.,!])|%\\d+ kapalı\\b|\\b\\d{1,3},\\d{3}[.]\\d{2}\\s?(?:tl|₺)|\\btl\\s?\\d|\\bbir al bir bedava\\b",
+      "why": "Türkçe yazım ya da kampanya biçimi yanlış.",
+      "fix": "'%50 indirim', '1.299 TL', '1 alana 1 bedava' biçimini kullanın."
+    },
+    {
+      "id": "ad_question_opener",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\A[^.!?\\n]{2,140}\\?",
+      "why": "Metin soruyla açılıyor. Gerçek reklamlar ürünle, fiyatla ya da fırsatla açılır.",
+      "fix": "İlk cümleye en güçlü bilgiyi koyun, soruyu silin."
+    },
+    {
+      "id": "ad_potential_verb",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "min_count": 2,
+      "pattern": "\\b\\w+(?:abilir|ebilir)\\w*",
+      "why": "Arka arkaya '-abilirsiniz / -ebilir' metni kullanım kılavuzuna çevirir.",
+      "fix": "Fiili düz kullanın: 'inceleyebilirsiniz' yerine 'inceleyin', 'birleştirebilirsiniz' yerine 'birleşiyor'."
+    },
+    {
+      "id": "ad_worn",
+      "lang": "tr",
+      "channel": "ad",
+      "level": "score",
+      "kind": "phrases",
+      "min_count": 2,
+      "prefix": true,
+      "phrases": [
+        "keşfe",
+        "sizi bekliyor",
+        "seni bekliyor",
+        "ile tanış",
+        "eşsiz",
+        "benzersiz",
+        "kusursuz",
+        "zamansız",
+        "ayrıcalık",
+        "vazgeçilmez",
+        "mükemmel uyum",
+        "ve daha fazlası",
+        "hayalinizdeki",
+        "hayalindeki",
+        "yaşam alan",
+        "bir araya getir",
+        "buluşuyor",
+        "özenle"
+      ],
+      "why": "Türk reklamlarında da çok geçen, aşınmış söz. Bir tanesi sorun değil, birkaçı metni boşaltır.",
+      "fix": "Birini bırakın, ötekilerin yerine somut bilgi koyun."
+    },
+    {
+      "id": "ad_negative_pair",
+      "lang": "en",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "\\bno [\\w' -]{2,30}[.,]\\s+(?:and )?no [\\w' -]{2,30}",
+      "why": "'No X. No Y.' is a stock AI drumbeat; real ads name the one thing that is free or included.",
+      "fix": "State what the buyer gets: 'Free returns for 30 days'."
+    },
+    {
+      "id": "ad_same_different",
+      "lang": "en",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "\\b(?:the )?same [\\w' -]{2,25}[.,] (?:a |an )?(?:different|new|better|two|half|none)\\b",
+      "why": "'Same X. Different Y.' is a stock AI contrast.",
+      "fix": "Name the difference."
+    },
+    {
+      "id": "ad_counted_fragments",
+      "lang": "en",
+      "channel": "ad",
+      "level": "block",
+      "kind": "regex",
+      "pattern": "(?:^|(?<=[.!?] ))(?:one|two|three|four|five|six|seven|\\d+) [\\w' -]{2,25}\\. (?:one|two|three|zero|no|\\d+) [\\w' -]{2,25}[.!]",
+      "why": "Counted fragments ('One jacket. Three seasons.') are a stock AI rhythm.",
+      "fix": "Write one plain phrase with the product in it."
+    },
+    {
+      "id": "ad_performed_candour",
+      "lang": "en",
+      "channel": "ad",
+      "level": "block",
+      "kind": "phrases",
+      "phrases": [
+        "in plain english",
+        "in plain language",
+        "no fluff",
+        "no jargon",
+        "no gimmicks",
+        "no guesswork",
+        "zero guesswork",
+        "no hype",
+        "no nonsense",
+        "without the guesswork",
+        "without the fluff",
+        "without the hype"
+      ],
+      "why": "Performed plain-speaking says 'trust me' instead of giving the reader a reason to.",
+      "fix": "Cut it and give the fact."
+    },
+    {
+      "id": "ad_contrast",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "[,.;]\\s+not (?:a |an |the |just |your |another |more |only )?[\\w'-]+",
+      "why": "'X, not Y' argues with something nobody said. Two in one ad, or one in the headline, read as generated.",
+      "fix": "Keep the half that says what it is."
+    },
+    {
+      "id": "ad_clipped_headline",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^(?=(?:\\S+\\s+){1,13}\\S+$)[^.!?\\n]{2,48}[.?]\\s+[^.!?\\n]{2,48}[.!?]?$",
+      "why": "A headline of two clipped sentences is the default AI rhythm.",
+      "fix": "Write one phrase: product, price, offer or result."
+    },
+    {
+      "id": "ad_question_headline",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^[^\\n]*\\?[^\\n]*$",
+      "why": "Question headlines are about twice as common in generated ads as in real ones.",
+      "fix": "Turn the answer into the headline."
+    },
+    {
+      "id": "ad_headline_full_stop",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "scope": "headline",
+      "pattern": "^[^.!?\\n]{2,90}[^.!?\\s]\\.$",
+      "why": "Most real ad headlines carry no full stop.",
+      "fix": "Drop the final full stop."
+    },
+    {
+      "id": "ad_question_opener",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\A[^.!?\\n]{2,140}\\?",
+      "why": "The copy opens on a question. Real ads open on the product, price or offer.",
+      "fix": "Put the strongest fact first and drop the question."
+    },
+    {
+      "id": "ad_micro_scene",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\bbefore you\\b|(?:^|(?<=[.!?] ))you(?:'ve| have) (?:tried|spent|read|got)\\b|(?:^|(?<=[.!?] ))(?:it's|its) \\d{1,2}(?::\\d\\d)? ?(?:am|pm)\\b",
+      "why": "A small staged scene for 'you' delays the offer.",
+      "fix": "Open with the product, price, number or date."
+    },
+    {
+      "id": "ad_not_required",
+      "lang": "en",
+      "channel": "ad",
+      "level": "score",
+      "kind": "regex",
+      "pattern": "\\byou (?:don't|do not) (?:have|need) (?:to|a|an|another)\\b",
+      "why": "'You don't have to ...' answers an objection the reader never raised.",
+      "fix": "Say what is included."
     }
   ]
 }

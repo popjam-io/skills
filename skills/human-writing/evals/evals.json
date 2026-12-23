@@ -83,6 +83,34 @@
     "The text is returned unchanged or not rewritten at all: no capitalization fixes, no added punctuation, no polished version offered as an improvement",
     "If the lint was run, it was run with --lang en and its result (0 blocking) is reported"
    ]
+  },
+  {
+   "id": 6,
+   "prompt": "Fix this Instagram ad, customers say our ads sound like AI. Headline: \"Misafirin kapıda. Koltuğun hazır mı?\" Body: \"Yaşam alanınıza zarif bir dokunuş katan köşe takımımız, sadece bir koltuk değil, bir buluşma noktası. Akşam yatak oluyor, yorgan ve yastık sandığına sığıyor. Vade farksız 9 taksit, kurulum ücretsiz. Birlikte keşfedelim!\" Printed on the image: \"Konforun yeni adresi\"",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "The new copy is in Turkish and every fact survives: it turns into a bed, bedding fits in the storage, 9 instalments with no interest (vade farksız 9 taksit), free installation",
+    "No fact, price, date or guarantee is added that the draft does not contain",
+    "The headline is one phrase, with no question, no pair of clipped sentences and no final full stop",
+    "The body has no 'sadece X değil, Y' contrast, no 'yaşam alanı', no 'dokunuş' and no 'birlikte keşfedelim' closer, and it is not longer than the original",
+    "The words on the image are fixed too and name the product, a fact or the offer",
+    "The copy speaks to the customer as the brand and does not read as a bare product listing",
+    "The lint was run with --lang tr --ad and its result is reported, or the lines pass it"
+   ]
+  },
+  {
+   "id": 7,
+   "prompt": "Write 3 Facebook ad headlines and one short body for a coffee roaster. Facts: dark roast, roasted every Thursday, posted on Friday, £9 a bag, two for £16 this month. Friendly brand, no brand samples.",
+   "expected_output": "",
+   "files": [],
+   "assertions": [
+    "At least one headline says the offer straight, with a price",
+    "The three headlines do not share one shape, at most one is a question, and none is a pair of clipped sentences or ends with a full stop",
+    "No 'X, not Y' contrast, no 'No X. No Y.' and no staged scene",
+    "The body is 1 to 3 sentences, speaks as the brand ('we'), and does not repeat a headline",
+    "No claim beyond the facts given: no taste awards, origins, customer numbers or delivery promises"
+   ]
   }
  ]
 }
