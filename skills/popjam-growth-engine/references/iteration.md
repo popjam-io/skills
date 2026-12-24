@@ -148,7 +148,9 @@ hand-edited (decisions go in `log.md` instead). Build it by reading every
 recent simulation first (POPJAM's exact rule: descending engagement, recency tiebreak). Group by
 audience so segment comparisons read at a glance.
 
-**Engagement bands** (POPJAM's canonical thresholds — use these words):
+**Engagement bands** for the panel averages `score.py` computes (use these words). The POPJAM app and
+its API show a different number: the same average placed among all ads tested on POPJAM, where the
+typical ad is 70. Never compare the two, and never put an app score in this table:
 
 | Score | Band |
 |---|---|
