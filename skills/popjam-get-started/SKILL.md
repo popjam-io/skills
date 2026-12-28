@@ -34,7 +34,13 @@ Offer these as short choices, and ask for the product or website in the same mes
 | Find out who to advertise to | `define_audiences` from their brief | No |
 | Get ad ideas | `generate_ad_concepts` from their brief | No |
 | Make one finished ad | `generate_ad_concepts`, then `save_ad_concept`, then `wait_for_task` | Yes |
+| Make a social post | `generate_posts` from their brief, then `wait_for_task` | Yes |
 | Build and test a whole campaign | `start_campaign` with their website, about 10 to 15 minutes | Yes |
+
+An ad is paid: it runs from an ad account to an audience. A post is organic: a caption with its media on the
+brand's own profiles. Go by what the user wants done with it, and ask when "content" could be either. If
+`generate_posts` isn't among the tools, or the user wants a week of posts planned by day, ask `copilot`: PJ makes
+posts and plans the social calendar.
 
 Without an account, offer the bundled skills instead: ads and persona tests in this session (`popjam-growth-engine`),
 a landing page (`award-landing-page`), brand guidelines (`brand-guideline-extraction`), brand voice

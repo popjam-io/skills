@@ -24,7 +24,7 @@ Values must match exactly (uppercase, no aliases).
 Format rules, from POPJAM's Content model:
 
 - **Visual set:** `is_visual` = format ∈ {`IMAGE`, `VIDEO`, `SHORT`, `ANIMATION`}. Visual formats route through media generation; non-visual formats must never be dispatched to it.
-- **Forced formats per subject type:** `AD` uses the full enum (`TEXT`/`IMAGE`/`VIDEO`/`SHORT`/`ANIMATION`); `POST` and `BLOG` are always `IMAGE`; `EMAIL` and `PRESENTATION` are always `TEXT`.
+- **Forced formats per subject type:** `AD` uses the full enum (`TEXT`/`IMAGE`/`VIDEO`/`SHORT`/`ANIMATION`); `POST` takes `IMAGE`, `VIDEO`, `ANIMATION` or `TEXT`; `BLOG` is always `IMAGE`; `EMAIL` and `PRESENTATION` are always `TEXT`.
 - **Aspect ratios** (image): `"1:1" | "2:3" | "3:2" | "3:4" | "4:3" | "4:5" | "5:4" | "9:16" | "16:9" | "21:9"`.
 - **Media model literals** (recorded in `media.model` for provenance): image `"gpt" | "gemini" | "gemini-pro"` (POPJAM default `gemini-pro`), video `"veo3" | "sora-2" | "sora-2-pro"` (default `veo3`), animation `"remotion"`. When another tool made the media, record the model id it reports — see [media.md](media.md).
 

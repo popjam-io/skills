@@ -34,6 +34,10 @@ image poisons every simulation downstream.
 Put the product's exact name and physical details, the brand's colors and the aspect ratio in
 `media_description`: these tools take no reference files, they use the brand set up in POPJAM.
 
+An organic social post is not an ad concept: when the user wants a post for the brand's own profile, call
+`generate_posts` with a brief, the platform and the format instead of `save_ad_concept`. It writes the post in the
+brand's voice and makes its media. `add_to_calendar` also puts each post on the brand's social calendar as a draft.
+
 ## With Higgsfield
 
 Higgsfield's tool names can carry a prefix (`mcp__<hash>__generate_image`), so find them by searching
