@@ -10,9 +10,8 @@ refused until its media exists (see [simulation.md](simulation.md)), so this pha
 Use what this session already has. Look for the tools by name first (some apps load them only when
 you search for them):
 
-1. **POPJAM's own tools**, which come with this plugin: `save_ad_concept`, `generate_image`,
-   `generate_video`, `generate_animation`, `generate_carousel`, `wait_for_task`. They need the user's
-   POPJAM sign-in. See the next section.
+1. **POPJAM's own tools**, which come with this plugin: `save_content`, `generate_media`,
+   `wait_for_task`. They need the user's POPJAM sign-in. See the next section.
 2. **Higgsfield**, only if the user has already connected it themselves. See "With Higgsfield".
 3. **An image or video tool that is built into the app**, if there is one.
 
@@ -22,20 +21,23 @@ image poisons every simulation downstream.
 
 ## With the POPJAM tools
 
-1. Call `save_ad_concept` with the concept as `ad`: `headline`, `body`, `call_to_action`, `platform`,
-   `format`, and the concept's `media_description`. It saves the ad in the user's POPJAM workspace and
-   starts its media, which uses credits from their account.
-2. Follow the run with `wait_for_task(media.task_id)`. An image takes 1 to 2 minutes, video and
-   animation longer. The finished file is at `result_data.media_url`.
-3. Don't call a `generate_*` tool for the same ad as well. Those are for making the media again, or for
-   an ad saved with `generate_media=false`.
-4. If the result has `media_not_started`, tell the user why in one sentence and carry on with text concepts.
+1. Call `save_content` with the concept: `type` AD, `format`, `platform`, `title` (the headline), `body`,
+   `call_to_action` and `media_description`. It saves the ad in the user's POPJAM workspace, free, and
+   returns its `content_id`.
+2. Call `generate_media(content_id)`. It uses credits from the user's account and returns a `task_id`.
+3. Follow the run with `wait_for_task(task_id)`. An image takes 1 to 2 minutes, video and animation
+   longer. The finished file is at `result_data.media_url`.
+4. If the media can't start, tell the user why in one sentence and carry on with text concepts.
+
+To change something later, use the same two tools with the piece's `content_id`, whatever its type or
+format: `save_content` for its words and settings (send only what changes), and `generate_media` with
+`edit` for the finished picture or film. `list_contents` finds a piece, `get_content` reads it whole.
 
 Put the product's exact name and physical details, the brand's colors and the aspect ratio in
 `media_description`: these tools take no reference files, they use the brand set up in POPJAM.
 
 An organic social post is not an ad concept: when the user wants a post for the brand's own profile, call
-`generate_posts` with a brief, the platform and the format instead of `save_ad_concept`. It writes the post in the
+`generate_posts` with a brief, the platform and the format instead of `save_content`. It writes the post in the
 brand's voice and makes its media. `add_to_calendar` also puts each post on the brand's social calendar as a draft.
 
 ## With Higgsfield

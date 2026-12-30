@@ -79,7 +79,7 @@
             {
               "description": "Make one finished image ad",
               "prompt": "Make one finished Facebook image ad for a sustainable commuter backpack and save it in my newest POPJAM campaign.",
-              "tools_triggered": "list_labs, generate_ad_concepts, save_ad_concept, wait_for_task",
+              "tools_triggered": "list_labs, generate_ad_concepts, save_content, generate_media, wait_for_task",
               "expected_behavior": "After the app's normal confirmation, saves the ad and starts its image, which uses credits in the review account. Waits for the image (about one to three minutes) and shows it or links to it."
             }
           ],

@@ -111,8 +111,8 @@ All seven are required. Three apply directly to POPJAM:
   ad accounts, which spends their ad budget. A campaign starts only after a
   person allowed to approve spend confirms it. PJ shows no plans and takes no
   payments here.
-- **AI media generation:** `generate_image`, `generate_video`,
-  `generate_animation` and `generate_carousel` create media.
+- **AI media generation:** `generate_media` and `generate_posts` create
+  images, videos, animations and carousels.
 - **Conversation data collection:** `copilot` keeps its conversation history
   per lab in the user's workspace.
 
