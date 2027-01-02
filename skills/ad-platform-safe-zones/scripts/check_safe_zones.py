@@ -2,8 +2,11 @@
 """Safe-zone validator for ad creatives.
 
 Checks an image against platform keep-clear zones (Meta Stories/Reels, TikTok
-In-Feed, Google/landscape crop margins) and optionally renders an overlay proof
-(red = danger zones, green outline = live area).
+In-Feed, YouTube vertical ads, Google/landscape crop margins) and optionally
+renders an overlay proof (red = danger zones, green outline = live area).
+
+TikTok's live area is an L, not a box: its button column takes more of the right
+side from y=840 (of 1920) down. The union inherits that column.
 
 Two checking modes:
   1. Heuristic (default): detects "content" as saturated-or-dark foreground and
@@ -17,7 +20,7 @@ Two checking modes:
 Zones are stored as fractions of the canvas, so any resolution works.
 
 Usage:
-    python check_safe_zones.py IMAGE [--platform meta|tiktok|union|auto]
+    python check_safe_zones.py IMAGE [--platform meta|tiktok|youtube|union|auto]
                                [--boxes "x1,y1,x2,y2;x1,y1,x2,y2;..."]
                                [--overlay OUT.png] [--json] [--quiet]
 
@@ -32,17 +35,30 @@ import sys
 from PIL import Image, ImageDraw
 
 # Keep-clear zones as fractions of (width, height): top, bottom, left, right.
-# Sources: Meta Ads Guide (official, 2025-26: 14% top / 35% bottom / 6% sides,
-# unified Stories+Reels); TikTok figures derived from TikTok's own safe-zone
-# templates for 1080x1920 (130 / 484 / 44 / 140 px) — community consensus.
+# "column" is the button column: from `start` (fraction of the height, from the
+# top) down, keep `right` clear instead of the zone's own right edge.
+# All official, checked 2027-01-02: Meta Ads Guide (14% top / 35% bottom / 6%
+# sides, Stories and Reels); TikTok's In-Feed Standard template, printed on
+# 720x1280 (160 / 440 / 80 / 80, and 120 more on the right for the lower 720);
+# Google's Universal Video Ad Safe Zones PDF, printed on 1080x1920.
 VERTICAL_ZONES = {
-    "meta": {"top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06},
-    "tiktok": {"top": 130 / 1920, "bottom": 484 / 1920, "left": 44 / 1080, "right": 140 / 1080},
+    "meta": {"top": 0.14, "bottom": 0.35, "left": 0.06, "right": 0.06, "column": None},
+    "tiktok": {"top": 160 / 1280, "bottom": 440 / 1280, "left": 80 / 720, "right": 80 / 720,
+               "column": {"start": (1280 - 720) / 1280, "right": (80 + 120) / 720}},
+    "youtube": {"top": 288 / 1920, "bottom": 672 / 1920, "left": 48 / 1080, "right": 192 / 1080, "column": None},
 }
-VERTICAL_ZONES["union"] = {
-    k: max(VERTICAL_ZONES["meta"][k], VERTICAL_ZONES["tiktok"][k])
-    for k in ("top", "bottom", "left", "right")
-}
+
+
+def strictest(zones):
+    """The strictest number on each edge, so one file works everywhere."""
+    columns = [z["column"] for z in zones if z["column"]]
+    return {
+        **{k: max(z[k] for z in zones) for k in ("top", "bottom", "left", "right")},
+        "column": {"start": min(c["start"] for c in columns), "right": max(c["right"] for c in columns)},
+    }
+
+
+VERTICAL_ZONES["union"] = strictest(list(VERTICAL_ZONES.values()))
 
 # Overlay-free formats: advisory craft margins only (fractions of canvas).
 ADVISORY_MARGINS = {
@@ -74,6 +90,12 @@ def live_area(w, h, z):
             round(w * (1 - z["right"])), round(h * (1 - z["bottom"])))
 
 
+def column_corner(w, h, z):
+    """(x, y) of the button column's inner corner: right of x and below y is covered. None without a column."""
+    column = z.get("column")
+    return (round(w * (1 - column["right"])), round(h * column["start"])) if column else None
+
+
 def detect_content_bbox(img, sat_thresh=60, dark_thresh=90, row_frac=0.04):
     """Bounding box of saturated-or-dark foreground, in original pixels."""
     small = img.convert("RGB").resize((min(img.width, 216), min(img.height, 384)))
@@ -96,7 +118,7 @@ def detect_content_bbox(img, sat_thresh=60, dark_thresh=90, row_frac=0.04):
             round((cols[-1] + 1) * fx), round((rows[-1] + 1) * fy))
 
 
-def box_violations(box, live, label):
+def box_violations(box, live, label, corner=None):
     x1, y1, x2, y2 = box
     lx1, ly1, lx2, ly2 = live
     out = []
@@ -109,13 +131,27 @@ def box_violations(box, live, label):
     if x1 < lx1:
         out.append({"box": label, "edge": "left", "px_into_zone": lx1 - x1,
                     "fix": f"move right so left edge >= x={lx1}"})
-    if x2 > lx2:
+    if corner and y2 > corner[1] and x2 > corner[0]:
+        out.append({"box": label, "edge": "button column", "px_into_zone": x2 - corner[0],
+                    "fix": f"move left so right edge <= x={corner[0]}"
+                           + (f", or up so bottom edge <= y={corner[1]}" if x2 <= lx2 else "")})
+    elif x2 > lx2:
         out.append({"box": label, "edge": "right", "px_into_zone": x2 - lx2,
                     "fix": f"move left so right edge <= x={lx2}"})
     return out
 
 
-def render_overlay(img, live, out_path):
+def column_content(img, live, corner):
+    """Box of the content inside the button column. The whole image's content box can't tell:
+    an L-shaped layout that leaves the column free still has a box that covers it."""
+    x1, y1, x2, y2 = corner[0], max(corner[1], live[1]), live[2], live[3]
+    if x1 >= x2 or y1 >= y2:
+        return None
+    found = detect_content_bbox(img.crop((x1, y1, x2, y2)))
+    return (found[0] + x1, found[1] + y1, found[2] + x1, found[3] + y1) if found else None
+
+
+def render_overlay(img, live, out_path, corner=None):
     base = img.convert("RGBA")
     layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -124,15 +160,22 @@ def render_overlay(img, live, out_path):
     red = (230, 30, 30, 90)
     for box in [(0, 0, w, ly1), (0, ly2, w, h), (0, ly1, lx1, ly2), (lx2, ly1, w, ly2)]:
         d.rectangle(box, fill=red)
-    d.rectangle(live, outline=(0, 200, 80, 255), width=max(2, w // 300))
+    green, line = (0, 200, 80, 255), max(2, w // 300)
+    if corner and corner[0] < lx2 and corner[1] < ly2:
+        cx, cy = corner[0], max(corner[1], ly1)
+        d.rectangle((cx, cy, lx2, ly2), fill=red)
+        d.line([(lx1, ly1), (lx2, ly1), (lx2, cy), (cx, cy), (cx, ly2), (lx1, ly2), (lx1, ly1)],
+               fill=green, width=line, joint="curve")
+    else:
+        d.rectangle(live, outline=green, width=line)
     Image.alpha_composite(base, layer).convert("RGB").save(out_path)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("image")
-    ap.add_argument("--platform", choices=["meta", "tiktok", "union", "auto"], default="auto",
-                    help="Zone set for 9:16 canvases (default: union of Meta+TikTok)")
+    ap.add_argument("--platform", choices=["meta", "tiktok", "youtube", "union", "auto"], default="auto",
+                    help="Zone set for 9:16 canvases (default: union of Meta, TikTok and YouTube)")
     ap.add_argument("--boxes", help='Exact element boxes: "x1,y1,x2,y2;..." (skips heuristic)')
     ap.add_argument("--overlay", metavar="OUT.png", help="Write an overlay proof image")
     ap.add_argument("--json", action="store_true", help="Machine-readable output")
@@ -149,6 +192,7 @@ def main():
     fmt = classify_format(w, h)
     zones, advisory = zones_for(fmt, args.platform)
     live = live_area(w, h, zones)
+    corner = column_corner(w, h, zones)
 
     violations, mode = [], "heuristic"
     if args.boxes:
@@ -158,7 +202,7 @@ def main():
                 box = tuple(int(v) for v in part.split(","))
                 if len(box) != 4:
                     raise ValueError(part)
-                violations += box_violations(box, live, f"box{i + 1}")
+                violations += box_violations(box, live, f"box{i + 1}", corner)
         except ValueError as e:
             print(f"error: bad --boxes segment: {e}", file=sys.stderr)
             return 2
@@ -167,14 +211,18 @@ def main():
         content_bbox = detect_content_bbox(img)
         if content_bbox:
             violations = box_violations(content_bbox, live, "content")
+            in_column = column_content(img, live, corner) if corner else None
+            if in_column:
+                violations += box_violations(in_column, live, "content", corner)
 
     if args.overlay:
-        render_overlay(img, live, args.overlay)
+        render_overlay(img, live, args.overlay, corner)
 
     result = {
         "image": args.image, "size": [w, h], "format": fmt,
         "platform_zones": args.platform if fmt == "vertical_9_16" else "craft-margin (no UI overlay)",
         "advisory_only": advisory, "live_area": list(live), "mode": mode,
+        "button_column": {"right_of_x": corner[0], "below_y": corner[1]} if corner else None,
         "content_bbox": list(content_bbox) if content_bbox else None,
         "violations": violations,
         "pass": not violations,
@@ -185,7 +233,8 @@ def main():
         kind = "ADVISORY margins (no platform UI overlays this format)" if advisory \
             else f"platform '{args.platform}' keep-clear zones"
         print(f"{args.image}: {w}x{h} [{fmt}] vs {kind}")
-        print(f"  live area: x {live[0]}-{live[2]}, y {live[1]}-{live[3]}")
+        print(f"  live area: x {live[0]}-{live[2]}, y {live[1]}-{live[3]}"
+              + (f", but only x {live[0]}-{corner[0]} below y={corner[1]} (button column)" if corner else ""))
         if content_bbox:
             print(f"  detected content bbox: {content_bbox}  (heuristic — check overlay for false bleed)")
         if violations:

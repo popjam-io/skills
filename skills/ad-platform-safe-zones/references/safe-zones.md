@@ -1,6 +1,7 @@
-# Safe Zones & Creative Specs — Paid Social / Display (2025–2026)
+# Safe Zones & Creative Specs — Paid Social / Display (2025–2027)
 
-Verified 2026-08-11 against official sources where noted:
+The 9:16 zones (Meta, TikTok, YouTube) were checked at the source on 2027-01-02. Everything else was
+verified 2026-08-11 against official sources where noted:
 Meta Ads Guide (facebook.com/business/ads-guide — live pages fetched directly), Google Ads Help
 (support.google.com), TikTok Business Help Center (ads.tiktok.com/help). Items that could not be
 confirmed on an official page are marked **unverified — community consensus**.
@@ -18,7 +19,9 @@ confirmed on an official page are marked **unverified — community consensus**.
 |---|---|---|---|---|
 | 1080×1920 (9:16) | Meta Stories + Reels (FB & IG) | Top 14%, bottom 35%, sides 6% | Top **269 px**, bottom **672 px**, sides **65 px** each | Meta Ads Guide (official, verified) |
 | 1440×2560 (9:16) | Meta Stories + Reels — Meta's recommended render size | Same percentages | Top **358 px**, bottom **896 px**, sides **86 px** each | Meta Ads Guide (official, verified) |
-| 1080×1920 (9:16) | TikTok In-Feed | Varies by caption length; use TikTok's downloadable templates | Top **~130 px**, bottom **~484 px**, left **~44 px**, right **~140 px** | TikTok Help (official = templates); px figures derived from templates — community consensus |
+| 1080×1920 (9:16) | Meta Reels ad with a disclaimer | Bottom 40%, the rest as above | Bottom **768 px** | Meta Business Help Center (official, verified 2027-01-02) |
+| 1080×1920 (9:16) | TikTok In-Feed | TikTok's In-Feed Standard template | Top **240 px**, bottom **660 px**, left **120 px**, right **120 px**, and right **300 px** from y=840 down | TikTok Business Help Center (official template, verified 2027-01-02) |
+| 1080×1920 (9:16) | YouTube vertical ads, Shorts included | Google's Universal Video Ad Safe Zones | Top **288 px**, bottom **672 px**, left **48 px**, right **192 px** | Google PDF (official, verified 2027-01-02) |
 | 1080×1080 (1:1) | Meta feed (FB/IG) | No platform UI overlays the image — safe zone not required | Keep ~60–80 px internal padding as craft margin (rule of thumb, not a platform spec) | Meta Ads Guide (official) + community consensus |
 | 1200×628 (1.91:1) | Meta feed link ads / right column; Google Demand Gen & Display | No UI overlay; risk is **cropping**, not overlay | Keep logo/text inside center ~80% (≈120 px in from left/right, ≈60 px top/bottom) — rule of thumb | Google Ads Help (sizes official); margin rule — community consensus |
 
@@ -88,6 +91,13 @@ consistently quoted with identical numbers by multiple 2026 spec trackers — tr
   bottom ~40% of the frame — keep prices/CTAs out of that corner entirely.
   *(6% = official; the 110–140 px rail depth = unverified — community consensus)*
 
+### Reels ads with a disclaimer
+Meta asks to leave the **bottom 40%** (768 px on 1080×1920) free of text, logos and other key elements
+when a Reels ad carries a disclaimer. *(Meta Business Help Center, verified 2027-01-02)*
+The same page says 9:16 video ads in the Instagram feed follow the Stories and Reels zone, and that 1:1
+and 4:5 Instagram feed ads should keep their bottom and side edges free of key elements. It names no
+number for those.
+
 ### Legacy numbers (do not use)
 Top 250 px / bottom 340 px (14% / 20%) was Meta's pre-2025 Stories-only guidance. It still
 circulates in older templates. The current bottom zone is **almost twice as deep** — creatives
@@ -127,8 +137,7 @@ Per "About image assets specifications and ad format guidelines for Demand Gen c
 - **Gmail logo cropping (official):** the logo is masked to a circle in Gmail — ~21.46% of the
   square is cropped (~5.36% at each corner). Keep the logo mark centered with generous padding;
   no text near corners of the logo file.
-- For 9:16 images Google refers to its 9:16 video safe-zone standards (i.e., YouTube Shorts UI) —
-  same principle as Meta: keep text/logo out of top and bottom bands.
+- For 9:16 images Google refers to its 9:16 video safe-zone standards: the YouTube zone in section 7.
 
 ### Google Display — Responsive Display Ads (official, verified 2026-08)
 - Landscape image 1.91:1: recommended **1200×628**, minimum **600×314**, max 5120 KB.
@@ -170,32 +179,66 @@ screen real estate unused in feed and get adapted (cropped/extended) in vertical
 
 ---
 
-## 6. TikTok 9:16 safe zone (brief)
+## 6. TikTok 9:16 safe zone
 
-- **Official position (TikTok Business Help Center, verified 2026-08):** TikTok does not publish
-  fixed pixel values in the help text. The safe zone "is determined by the dimension, ad caption
-  length, and any additional formats used", and TikTok provides **downloadable safe-zone template
-  files** (standard LTR + Arabic RTL versions) in the "TikTok Auction In-Feed Ads" help article.
-  In-feed spec: 9:16 vertical recommended, ≥540×960 px; advertiser profile image: keep the key
-  element within the center 66×66 px of the 98×98 px file.
-- **Working numbers for a 1080×1920 canvas** (derived from TikTok's own templates, echoed by all
-  major 2025–26 spec guides — **unverified against the current template — community consensus**):
-  - Top clear: **~130 px** (tabs/search area)
-  - Bottom clear: **~484 px** (caption, music, account name, CTA)
-  - Left clear: **~44 px**
-  - Right clear: **~140 px** (like/comment/share/profile stack)
-  - Live area ≈ **896 × 1306 px**, offset toward the upper-left.
-- Note the TikTok bottom zone (~25%) is shallower than Meta's 35%, but the right rail is much
-  deeper than Meta's 6%. A creative built to the union of both zones (bottom 35%, right 140 px,
-  top 269 px, left 65 px) runs safely on Meta **and** TikTok from one master.
+- **Source (official, verified 2027-01-02):** the "TikTok Auction In-Feed Ads" help article says the safe
+  zone depends on the dimension, the caption length and any additional formats, and links **downloadable
+  template files**. The margins are printed on the templates.
+- In-feed spec: 9:16 vertical recommended, ≥540×960 px; advertiser profile image: keep the key element
+  within the center 66×66 px of the 98×98 px file.
+
+### Standard in-feed ad (`In-Feed-Standard Version LTR.zip`)
+Printed on a 720×1280 frame. Multiply by 1.5 for 1080×1920.
+
+| Edge | Template (720×1280) | 1080×1920 |
+|---|---|---|
+| Top | 160 | **240 px** |
+| Bottom | 440 | **660 px** |
+| Left, right | 80 | **120 px** |
+| Right, in the lower 720 | 80 + 120 = 200 | **300 px from y=840 down** |
+
+The live area is an **L**: x 120–960 from y=240 to y=840, then x 120–780 down to y=1260. The step on the
+right is the button column (profile, like, comment, share). The Arabic (RTL) template mirrors it.
+
+### Ad with a product link (`In-Feed with Anchor-Standard LTR.zip`)
+Printed on a 540×960 frame for one to four lines of caption. Multiply by 2 for 1080×1920: top 252 px, sides
+120 px, right 240 px from y=360 down, and a bottom zone that grows with the caption.
+
+| Lines of caption | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Bottom clear | 812 px | 878 px | 946 px | 1014 px |
+
+The bundled checker uses the standard template. Check an ad with a product link against these numbers with
+your own boxes.
+
+### Old numbers (do not use)
+Top 130 / bottom 484 / left 44 / right 140 px is what most guides repeat, and what this skill used until
+January 2027. It is smaller than TikTok's template on every edge, so text that passes it can still be covered.
 
 ---
 
-## 7. Rules of thumb for designers
+## 7. YouTube 9:16 safe zone
+
+Google's "Universal Video Ad Safe Zones" PDF prints one vertical zone for every screen, format and campaign
+type, Shorts included, in pixels on 1080×1920: **top 288, bottom 672, left 48, right 192**. The live area is
+x 48–888, y 288–1248. *(official, verified 2027-01-02)*
+
+---
+
+## 8. One master for every platform
+
+The strictest number on each edge: **top 288** (YouTube), **bottom 672** (Meta, YouTube), **left 120**
+(TikTok), **right 192** (YouTube), and **right 300 from y=840 down** (TikTok). No platform is the strictest on
+every edge. The live area is x 120–888, y 288–1248, but only x 120–780 below y=840. The largest plain box
+that is clear at every height is x 120–780, y 288–1248 (660×960 px).
+
+---
+
+## 9. Rules of thumb for designers
 
 1. **One vertical master, strictest zone wins.** Design 9:16 at 1080×1920 with all copy, prices,
-   logo, CTA inside **x: 65–940, y: 269–1248** (Meta 14/35/6 ∪ TikTok right rail). That single
-   file clears IG/FB Stories, Reels and TikTok.
+   logo, CTA inside **x: 120–888, y: 288–1248, and left of x=780 below y=840** (section 8). That single
+   file clears IG/FB Stories, Reels, TikTok and YouTube Shorts.
 2. **Feed master is 4:5, square is a crop.** Compose at 1440×1800 with critical elements in the
    center 1440×1440; export 1:1 from the same file.
 3. **Never letterbox manually.** Don't bake black/white bars or fake UI into any asset — Meta
@@ -213,7 +256,17 @@ screen real estate unused in feed and get adapted (cropped/extended) in vertical
 
 ---
 
-## 8. Sources
+## 10. Sources
+
+**Official (9:16 zones, opened 2027-01-02):**
+- TikTok Business Help Center, Auction In-Feed Ads, safe-zone template downloads:
+  ads.tiktok.com/help/article/tiktok-auction-in-feed-ads
+- Google, Universal Video Ad Safe Zones (PDF):
+  services.google.com/fh/files/misc/universalsafezones-youtube.pdf
+- Meta Ads Guide, Instagram Stories ads (14% / 35% / 6%):
+  facebook.com/business/ads-guide/video/instagram-story
+- Meta Business Help Center, text overlays and the safe zone (40% with a disclaimer):
+  facebook.com/business/help/980593475366490
 
 **Official (fetched directly, 2026-08-11):**
 - Meta Ads Guide — Instagram Stories ads (9:16, 1440×2560; top 14% / bottom 35% / sides 6%):
@@ -232,5 +285,5 @@ screen real estate unused in feed and get adapted (cropped/extended) in vertical
 **Secondary (cross-checks; used only for community-consensus items):**
 - adnabu.com, billo.app, lucidmedia.co.nz, solidlabs.com, adsuploader.com — Meta unified safe
   zone pixel conversions and Reels rail depth
-- zeely.ai, adrate.io, recharm.com, houseofmarketers.com — TikTok 130/484/44/140 px template
-  figures
+- zeely.ai, adrate.io, recharm.com, houseofmarketers.com — the old TikTok 130/484/44/140 px figures, which
+  TikTok's template does not support
