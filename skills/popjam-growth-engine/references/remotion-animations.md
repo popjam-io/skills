@@ -78,17 +78,18 @@ imagery).
 
 Match the canvas to the concept's `platform` (enum values from [data-models.md](data-models.md)):
 
-| Placement | Aspect | Canvas | Safe zone (px from edge: top / bottom / sides) |
+| Placement | Aspect | Canvas | Keep clear (px from edge: top / bottom / left / right) |
 |---|---|---|---|
-| TIKTOK | 9:16 | 1080x1920 | 130 / 250 / 60 |
-| INSTAGRAM Reels & Stories | 9:16 | 1080x1920 | 200 / 250 / 50 |
-| YOUTUBE Shorts | 9:16 | 1080x1920 | 200 / 400 / 100 |
+| TIKTOK | 9:16 | 1080x1920 | 240 / 660 / 120 / 120, and 300 on the right from y=840 down |
+| INSTAGRAM Reels & Stories | 9:16 | 1080x1920 | 269 / 672 / 65 / 65 |
+| YOUTUBE Shorts | 9:16 | 1080x1920 | 288 / 672 / 48 / 192 |
 | FACEBOOK / INSTAGRAM feed | 1:1 | 1080x1080 | center 80% safe |
 | YOUTUBE | 16:9 | 1920x1080 | center 90% title-safe |
 
-Default is 9:16. All text and logos rest within the center 80% regardless of placement, and the
-CTA sits above the bottom clear zone — platform UI (captions, buttons, progress bars) covers
-everything outside it.
+Default is 9:16. On 9:16, all text, logos and the CTA stay out of the keep-clear margins: platform UI
+(captions, buttons, progress bars) covers them. One file for every 9:16 placement keeps 288 / 672 /
+120 / 192 clear, and 300 on the right from y=840 down. The numbers and their sources are in the
+`ad-platform-safe-zones` skill.
 
 ## Step 2 — scaffold the project
 

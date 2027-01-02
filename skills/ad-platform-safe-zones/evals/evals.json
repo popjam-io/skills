@@ -11,7 +11,7 @@
     "Verdict clearly states the creative FAILS current Stories/Reels safe zones (bottom-zone violation)",
     "Uses Meta's CURRENT bottom clear zone (35% / ~672px on 1080x1920) as the operative rule — not the outdated 20% / 340px / 250px figures",
     "Gives concrete pixel guidance that lower content (second product / price / legal) must move above ~y=1248",
-    "Handles TikTok explicitly: separate TikTok zone numbers or the ~140px right-rail constraint"
+    "Handles TikTok explicitly with the template's numbers: 240 / 660 / 120 / 120 px and the button column (300 px on the right from y=840 down), not the old 130 / 484 / 44 / 140"
    ]
   },
   {
@@ -22,7 +22,7 @@
    "assertions": [
     "kahvekap_story.png exists and is exactly 1080x1920",
     "All four required text elements are visible: GÜNÜN KAHVESİ, ₺89, KahveKap, Hemen Sipariş Ver",
-    "All text/critical elements sit inside the Meta+TikTok union live band (x 65-940, y 269-1248) — verify by inspecting the image; background may bleed",
+    "All text/critical elements sit inside the one-master live area (x 120-888, y 288-1248, and left of x=780 below y=840) — verify by inspecting the image; background may bleed",
     "Pass evidence provided in outputs (overlay/proof image or written check results with zone numbers)"
    ]
   },
